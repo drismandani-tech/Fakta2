@@ -1,6 +1,6 @@
-# CLAUDE.md — Hidden Mechanics
+# CLAUDE.md — Fakta2 (Hidden Mechanics)
 
-English-language YouTube channel for a **US audience** (repo type: English, same rules as Duit and Fakta2).
+English-language YouTube channel for a **US audience** (repo: Fakta2, formerly Hidden-Mechanics-; English repo rules).
 Animated explainer Shorts built with Remotion (`src/index.tsx` 2D, `src/index3d.tsx` 3D).
 
 ## At the start of every session
