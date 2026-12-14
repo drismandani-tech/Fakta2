@@ -1,0 +1,24 @@
+# dependencies / build
+node_modules/
+out/
+.cache/
+
+# secrets — never commit
+.env
+.env.*
+*.pem
+*.key
+
+# stock files: commit the manifest only (source, ID, license, URL)
+assets/stock/
+footage/
+stock/
+*.mp4
+*.mov
+*.webm
+!audio/sfx-kit/**
+
+# earshot / python
+__pycache__/
+*.pyc
+.venv/

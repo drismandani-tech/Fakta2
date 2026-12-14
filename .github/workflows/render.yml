@@ -13,12 +13,26 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
+    env:
+      # Keys come only from repo secrets. Never echo or print them.
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check secrets are set (prints only set/missing, never the value)
+        run: |
+          for k in PIXABAY_API_KEY COVERR_API_KEY; do
+            if [ -n "${!k}" ]; then echo "$k: set"; else echo "::warning::$k is missing in repo secrets"; fi
+          done
       - run: npm install --legacy-peer-deps
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install earshot
+        run: pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
       - name: Render 2D video
         if: ${{ inputs.video == 'main' }}
         run: npx remotion render src/index.tsx Prices99 out/video.mp4
