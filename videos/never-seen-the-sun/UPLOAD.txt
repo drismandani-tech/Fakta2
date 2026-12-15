@@ -1,17 +1,19 @@
-UPLOAD — never-seen-the-sun (YouTube Short, portrait 1080x1920, 39 s)
+PANDUAN UPLOAD — never-seen-the-sun (YouTube Short, portrait 1080x1920, 39 detik)
+Catatan: penjelasan dalam bahasa Indonesia. Teks yang ditempel ke YouTube (judul, deskripsi,
+tag, pinned comment) tetap bahasa Inggris karena target penonton AS.
 
-== TITLE (chosen) ==
+== JUDUL (pilihan utama) ==
 The Sun You See Is 8 Minutes Old
 
-Alternatives (title.py scores):
-- Why You Have Never Seen the Sun (94 — matches the channel's best "Why You…" pattern, no number)
-- Every Sunrise You've Watched Was 8 Minutes Old (98 — may cut on mobile)
+Alternatif (skor dari title.py):
+- Why You Have Never Seen the Sun (94 — cocok dengan pola terbaik channel "Why You…", tapi tanpa angka)
+- Every Sunrise You've Watched Was 8 Minutes Old (98 — bisa terpotong di HP)
 
 == THUMBNAIL ==
-thumbnail.png (Sun close-up + "NEVER / SEEN IT"). If the app only lets you pick a frame,
-pick 0:00 (the Sun with the hook text).
+thumbnail.png (Matahari close-up + tulisan "NEVER / SEEN IT"). Kalau aplikasi hanya bisa memilih
+frame dari video, pilih detik 0:00 (Matahari dengan teks pembuka).
 
-== DESCRIPTION ==
+== DESKRIPSI (salin apa adanya) ==
 Every sunrise you've ever watched was already about 8 minutes old. And the energy behind that light? NASA estimates it spent around 40,000 years working its way out of the Sun's core.
 
 So… have you ever really seen the Sun, or just its past? Pick a side in the comments.
@@ -26,36 +28,40 @@ Never look directly at the Sun.
 
 #space #physics #sun #science #shorts
 
-== TAGS ==
+== TAG (salin apa adanya) ==
 sun, sunlight, speed of light, 8 minutes, space facts, physics, astronomy, science facts, sunrise, nasa, light travel time, mind blowing facts, outliergrid
 
-== PINNED COMMENT ==
+== PINNED COMMENT (salin apa adanya) ==
 Team SEEN ☀️ or Team PAST ⏳? If light is 8 minutes old, did you ever really see the Sun? Defend your side.
 
-== CAPTIONS ==
-captions.en.srt (English) — upload under Subtitles (99% of past views had no captions).
+Tips: balas komentar awal dari kedua kubu dengan fakta lanjutan supaya diskusi berjalan, misalnya:
+"Then have you ever seen your own face? Mirror light is old too, just by nanoseconds."
 
-== SCHEDULE (suggested) ==
-Target audience is US. Post at 7:00 PM ET = 7:00 AM WIB (next day).
-Suggested: Wed 2026-12-16, 7:00 PM ET (Thu 2026-12-17, 07:00 WIB).
-Then keep a steady rhythm: the channel's views stop when uploads stop.
+== CAPTION ==
+captions.en.srt (bahasa Inggris) — upload di menu Subtitle. 99% view lama tidak pakai caption.
 
-== SETTINGS ==
-Made for Kids: No
-Altered or synthetic content: No
-  Why: the footage is real stock video and the animations are obvious graphics. The narration is an
-  AI voice (ElevenLabs "Sully") that does not imitate a real person and shows no realistic event that
-  did not happen. YouTube's disclosure is for realistic content a viewer could mistake for real.
-  If you want to be extra safe, choosing "Yes" does no harm to reach.
-Category: Science & Technology
-Language: English (United States)
+== JADWAL (saran) ==
+Target penonton AS. Upload jam 7:00 PM waktu New York (ET) = jam 07:00 WIB keesokan harinya.
+Saran: Kamis 17 Desember 2026, 07:00 WIB (= Rabu 16 Desember, 7:00 PM ET).
+Setelah itu upload rutin: view channel berhenti setiap kali upload berhenti.
 
-== BEFORE PUBLISHING (Deri) ==
-[ ] Music "Down The Rabbit Hole" — The Grey Room / Density & Time (YouTube Audio Library):
-    check its license line in Studio > Audio Library. If it says attribution is required, add:
+== PENGATURAN DI YOUTUBE ==
+Made for Kids (Dibuat untuk anak-anak): No / Tidak
+Altered or synthetic content (Konten yang diubah atau sintetis): No / Tidak
+  Alasan: footage-nya video stok asli dan animasinya jelas grafis. Narasinya suara AI (ElevenLabs
+  "Sully") yang tidak meniru orang sungguhan dan tidak menampilkan kejadian palsu yang terlihat nyata.
+  Kewajiban label YouTube berlaku untuk konten realistis yang bisa dikira nyata.
+  Kalau mau lebih aman, memilih "Yes" tidak mengurangi jangkauan.
+Kategori: Science & Technology (Sains & Teknologi)
+Bahasa video: English (United States)
+
+== CEK DULU SEBELUM PUBLISH (Deri) ==
+[ ] Musik "Down The Rabbit Hole" — The Grey Room / Density & Time (YouTube Audio Library):
+    cek baris lisensinya di Studio > Audio Library. Kalau tertulis wajib atribusi, tambahkan ke deskripsi:
     Music: "Down The Rabbit Hole" by The Grey Room / Density & Time (YouTube Audio Library)
-[ ] ElevenLabs: commercial use needs a paid plan (the free plan is non-commercial and needs attribution).
+[ ] ElevenLabs: pemakaian komersial (channel yang dimonetisasi) butuh paket berbayar. Paket gratis
+    tidak boleh komersial dan wajib mencantumkan atribusi.
 
-== CREDITS (footage, Pixabay Content License — credit not required, listed for courtesy) ==
+== KREDIT (footage Pixabay, lisensi Pixabay — kredit tidak wajib, dicantumkan sebagai apresiasi) ==
 334586 raffa_theoo · 108295 u_lt20l8pg77 · 285663 Kanenori · 201404 Nerd_Nonsense · 227567 TatianaTz ·
 336086 MoonLight1122 · 189807 Matthias_Groeneveld · 191048 Radds · 202753 Matthias_Groeneveld
