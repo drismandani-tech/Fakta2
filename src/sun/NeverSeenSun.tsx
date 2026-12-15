@@ -72,7 +72,7 @@ const Band: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 // Keep every headline line on one row inside the 800 px text column.
-const size = (line: string) => (line.length > 18 ? 62 : line.length > 13 ? 74 : 92);
+const size = (line: string) => (line.length > 15 ? 62 : line.length > 10 ? 74 : 92);
 
 /** Big headline in the top band. Wipes in left to right with a short blur, like the channel's style. */
 const Headline: React.FC<{ text: string; instant?: boolean }> = ({ text, instant }) => {
@@ -445,6 +445,9 @@ const visualFor = (shot: Shot, len: number): React.ReactNode => {
       return <SeenVsPast len={len} />;
     case "S10":
       return <LoopOut len={len} />;
+    case "S06a":
+      // skip the dark overpass at the start of this clip
+      return <Clip shot="S06a" trim={5} len={len} />;
     default:
       return <Clip shot={shot.id} len={len} />;
   }
