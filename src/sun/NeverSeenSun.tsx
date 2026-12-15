@@ -41,18 +41,26 @@ type Layout = {
   distTop: number;
   distLeft: number;
   labelBottom: number;
+  headlineLineHeight: number;
+  /** y of the clock centre inside the band (VS badge sits on it) */
+  clockCenterY: number;
+  /** subtitle anchored by its top (letterbox) or by its bottom edge so long lines grow upward (portrait) */
+  subTop?: number;
+  subBottomY?: number;
   clockViewBox: string;
   stockDir: string;
   selection: Record<string, { trim_s?: number }>;
 };
 export const PORTRAIT: Layout = {
-  variant: "portrait", bandTop: 0, bandHeight: 1920, headlineBottom: 560, gradient: true, clockPadTop: 980,
-  streakTop: 620, streakStep: 110, distTop: 900, distLeft: 160, labelBottom: 690, clockViewBox: "-150 -534 300 1067",
+  variant: "portrait", bandTop: 0, bandHeight: 1920, headlineBottom: 480, gradient: true, clockPadTop: 980,
+  streakTop: 620, streakStep: 110, distTop: 900, distLeft: 160, labelBottom: 740, clockViewBox: "-150 -470 300 1067",
+  headlineLineHeight: 1.14, clockCenterY: 846, subBottomY: 1390,
   stockDir: SLUG, selection,
 };
 export const LETTERBOX: Layout = {
   variant: "letterbox", bandTop: 500, bandHeight: 730, headlineBottom: 470, gradient: false, clockPadTop: 550,
   streakTop: 120, streakStep: 115, distTop: 360, distLeft: 220, labelBottom: 30, clockViewBox: "-150 -203 300 406",
+  headlineLineHeight: 1.02, subTop: 1262, clockCenterY: 365,
   stockDir: `${SLUG}-landscape`, selection: selectionLandscape,
 };
 const LayoutCtx = React.createContext<Layout>(PORTRAIT);
@@ -135,7 +143,8 @@ const Headline: React.FC<{ text: string; instant?: boolean }> = ({ text, instant
         fontWeight: 900,
         textTransform: "uppercase",
         color: "white",
-        lineHeight: 1.02,
+        lineHeight: L.headlineLineHeight,
+        letterSpacing: L.variant === "portrait" ? 1.5 : 0,
         rotate: "-1.5deg",
         // readable over bright footage (the orange line sits on an orange Sun)
         WebkitTextStroke: "3px rgba(0,0,0,0.85)",
@@ -154,18 +163,19 @@ const Headline: React.FC<{ text: string; instant?: boolean }> = ({ text, instant
 /** Spoken line as a subtitle under the band, for viewers watching muted. */
 const Subtitle: React.FC<{ text: string }> = ({ text }) => {
   const frame = useCurrentFrame();
+  const L = useL();
   return (
     <div
       style={{
         position: "absolute",
         left: TEXT_LEFT,
         width: TEXT_WIDTH,
-        top: 1262,
+        ...(L.subBottomY ? { bottom: 1920 - L.subBottomY } : { top: L.subTop }),
         textAlign: "center",
         fontFamily,
         fontWeight: 700,
         fontSize: 46,
-        lineHeight: 1.2,
+        lineHeight: L.variant === "portrait" ? 1.3 : 1.2,
         color: "white",
         opacity: interpolate(frame, [0, 4], [0, 1], clamp),
         textShadow: "0 3px 10px rgba(0,0,0,0.9)",
@@ -405,7 +415,7 @@ const SeenVsPast: React.FC<{ len: number }> = ({ len }) => {
         style={{
           position: "absolute",
           left: 540 - 60,
-          top: L.bandHeight / 2 - 60,
+          top: L.clockCenterY - 60,
           width: 120,
           height: 120,
           borderRadius: 60,
