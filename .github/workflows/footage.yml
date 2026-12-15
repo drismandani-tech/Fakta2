@@ -30,6 +30,13 @@ jobs:
           restore-keys: coverr-
       - name: Search footage
         run: python3 tools/footage_search.py "videos/${SLUG}/shots.json" out/footage
+      - name: Print results to the log (artifact downloads are blocked in the cloud session)
+        run: |
+          echo "=====CANDIDATES-BEGIN====="; cat out/footage/candidates.json; echo "=====CANDIDATES-END====="
+          for f in out/footage/contact-sheet-*.png; do
+            python3 -c "from PIL import Image; Image.open('$f').convert('RGB').save('${f%.png}.jpg', quality=70)"
+            echo "=====B64-BEGIN $(basename ${f%.png}).jpg====="; base64 -w 0 "${f%.png}.jpg"; echo; echo "=====B64-END====="
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: footage-${{ env.SLUG }}
