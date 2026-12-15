@@ -34,7 +34,7 @@ def coverr_url(i):
     if d.get("is_ai_generated") or d.get("ai"):
         sys.exit(f"Coverr {i} is labelled AI-generated: rejected")
     u = d.get("urls") or {}
-    return u.get("mp4_download") or u.get("mp4") or u.get("mp4_preview")
+    return [x for x in (u.get("mp4_download"), u.get("mp4"), u.get("mp4_preview")) if x]
 
 
 def main():
@@ -46,8 +46,15 @@ def main():
         path = f"{out}/{shot}.mp4"
         if os.path.exists(path):
             continue
-        url = pixabay_url(s["id"]) if s["source"] == "Pixabay" else coverr_url(s["id"])
-        download(url, path)
+        urls = [pixabay_url(s["id"])] if s["source"] == "Pixabay" else coverr_url(s["id"])
+        for n, url in enumerate(urls):
+            try:
+                download(url, path)
+                break
+            except Exception as e:  # some Coverr download links refuse; try the next size
+                print(f"{shot}: link {n + 1} failed ({type(e).__name__}), trying next")
+        else:
+            sys.exit(f"{shot}: no download link worked")
         print(f"{shot}: {s['source']} #{s['id']} ok")
     shots = json.load(open(f"videos/{slug}/shots.json"))["shots"]
     os.makedirs("public/sfx", exist_ok=True)
