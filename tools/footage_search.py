@@ -113,9 +113,12 @@ def nasa(q, n):
     return out
 
 
+USED = set()  # one clip is offered for one shot only
+
+
 def search_shot(shot):
     """2 Pixabay options first, then 1 from Coverr (or NASA for space shots); fill gaps down the order."""
-    picks, seen = [], set()
+    picks, seen = [], USED
 
     def add(items, limit):
         for it in items:

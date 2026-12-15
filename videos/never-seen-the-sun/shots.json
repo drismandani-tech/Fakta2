@@ -3,19 +3,203 @@
   "fps": 30,
   "duration_s": 34.5,
   "shots": [
-    {"id": "S01", "start": 0.0,  "end": 2.5,  "text": "YOU HAVE NEVER / SEEN THE SUN", "visual": "Sun surface close-up, full frame at frame 0", "sfx": ["cinematic-drum-big@0.0"], "space": true,  "queries": ["sun surface", "solar flare sun"]},
-    {"id": "S02", "start": 2.5,  "end": 5.0,  "text": "ONLY HOW IT LOOKED / 8 MINUTES AGO", "visual": "Different Sun shot + clock -8:20 overlay (Remotion)", "sfx": ["time-clock@2.5"], "space": true, "queries": ["sun corona", "sun prominence"]},
-    {"id": "S03", "start": 5.0,  "end": 8.0,  "text": "670,000,000 MPH", "visual": "Starfield + light streak animation (Remotion)", "sfx": ["whoosh-fast-hard@5.0"], "space": true, "queries": ["stars space", "starfield"]},
-    {"id": "S04", "start": 8.0,  "end": 11.5, "text": "93 MILLION MILES / (150 MILLION KM)", "visual": "Earth from orbit + distance line drawing to the Sun (Remotion)", "sfx": ["whoosh-slow-medium@8.0"], "space": true, "queries": ["earth from space", "earth orbit iss"]},
-    {"id": "S05a","start": 11.5, "end": 13.3, "text": "EVERY SUNRISE", "visual": "Sunrise over US desert", "sfx": ["whoosh-medium-soft@11.5"], "space": false, "queries": ["sunrise desert", "sunrise monument valley"]},
-    {"id": "S05b","start": 13.3, "end": 15.0, "text": "8 MINUTES OLD", "visual": "Sunrise over US city / farmland", "sfx": ["impact-medium-hard@13.3"], "space": false, "queries": ["sunrise city skyline", "sunrise farm field"]},
-    {"id": "S06a","start": 15.0, "end": 17.0, "text": "70 MPH (113 KM/H)", "visual": "Highway driving POV, daytime", "sfx": ["swish-medium@15.0"], "space": false, "queries": ["highway driving pov", "road trip car driving"]},
-    {"id": "S06b","start": 17.0, "end": 19.0, "text": "150 YEARS", "visual": "Endless road toward the horizon + year counter (Remotion)", "sfx": ["digital-process-clear@17.0", "impact-heavy-hard@18.6"], "space": false, "queries": ["empty desert road", "long straight road"]},
-    {"id": "S07", "start": 19.0, "end": 22.0, "text": "WAIT, WHAT?", "visual": "Glitch transition into the Sun", "sfx": ["digital-glitch-clear@19.0", "reverse-whoosh-short-strong@19.4"], "space": true, "queries": ["sun closeup", "sun surface plasma"]},
-    {"id": "S08a","start": 22.0, "end": 24.5, "text": "40,000 YEARS", "visual": "Cut-away Sun layers (Remotion)", "sfx": ["riser-2s-soft@22.5"], "space": true, "queries": []},
-    {"id": "S08b","start": 24.5, "end": 27.5, "text": "TO ESCAPE THE CORE", "visual": "Sun granulation / surface detail + counter rolling to 40,000", "sfx": ["boom-hit-medium@24.5"], "space": true, "queries": ["sun granulation", "sunspot"]},
-    {"id": "S09", "start": 27.5, "end": 31.5, "text": "SEEN THE SUN? / OR ITS PAST?", "visual": "Split screen: Sun (SEEN) vs clock running backwards (PAST), Remotion", "sfx": ["impact-deep-hard@27.5", "time-clock-fast@29.0"], "space": true, "queries": []},
-    {"id": "S10", "start": 31.5, "end": 34.5, "text": "NO MATTER HOW MANY / SUNRISES YOU WATCH…", "visual": "Sunrise, push in to the S01 Sun shot (loop point)", "sfx": ["reverse-whoosh-long-soft@33.2"], "space": false, "queries": ["sunrise time lapse", "sun rising horizon"]}
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 2.5,
+      "text": "YOU HAVE NEVER / SEEN THE SUN",
+      "visual": "Sun surface close-up, full frame at frame 0",
+      "sfx": [
+        "cinematic-drum-big@0.0"
+      ],
+      "space": true,
+      "queries": [
+        "sun closeup space",
+        "solar surface"
+      ]
+    },
+    {
+      "id": "S02",
+      "start": 2.5,
+      "end": 5.0,
+      "text": "ONLY HOW IT LOOKED / 8 MINUTES AGO",
+      "visual": "Different Sun shot + clock -8:20 overlay (Remotion)",
+      "sfx": [
+        "time-clock@2.5"
+      ],
+      "space": true,
+      "queries": [
+        "solar flare",
+        "sun corona plasma"
+      ]
+    },
+    {
+      "id": "S03",
+      "start": 5.0,
+      "end": 8.0,
+      "text": "670,000,000 MPH",
+      "visual": "Starfield + light streak animation (Remotion)",
+      "sfx": [
+        "whoosh-fast-hard@5.0"
+      ],
+      "space": true,
+      "queries": [
+        "stars space timelapse",
+        "starfield"
+      ]
+    },
+    {
+      "id": "S04",
+      "start": 8.0,
+      "end": 11.5,
+      "text": "93 MILLION MILES / (150 MILLION KM)",
+      "visual": "Earth from orbit + distance line drawing to the Sun (Remotion)",
+      "sfx": [
+        "whoosh-slow-medium@8.0"
+      ],
+      "space": true,
+      "queries": [
+        "earth from space",
+        "earth orbit iss"
+      ]
+    },
+    {
+      "id": "S05a",
+      "start": 11.5,
+      "end": 13.3,
+      "text": "EVERY SUNRISE",
+      "visual": "Sunrise over US desert",
+      "sfx": [
+        "whoosh-medium-soft@11.5"
+      ],
+      "space": false,
+      "queries": [
+        "sunrise arizona",
+        "sunrise desert usa"
+      ]
+    },
+    {
+      "id": "S05b",
+      "start": 13.3,
+      "end": 15.0,
+      "text": "8 MINUTES OLD",
+      "visual": "Sunrise over US city / farmland",
+      "sfx": [
+        "impact-medium-hard@13.3"
+      ],
+      "space": false,
+      "queries": [
+        "sunrise new york skyline",
+        "sunrise chicago",
+        "sunrise farm usa"
+      ]
+    },
+    {
+      "id": "S06a",
+      "start": 15.0,
+      "end": 17.0,
+      "text": "70 MPH (113 KM/H)",
+      "visual": "Highway driving POV, daytime",
+      "sfx": [
+        "swish-medium@15.0"
+      ],
+      "space": false,
+      "queries": [
+        "interstate highway driving",
+        "highway driving day usa"
+      ]
+    },
+    {
+      "id": "S06b",
+      "start": 17.0,
+      "end": 19.0,
+      "text": "150 YEARS",
+      "visual": "Endless road toward the horizon + year counter (Remotion)",
+      "sfx": [
+        "digital-process-clear@17.0",
+        "impact-heavy-hard@18.6"
+      ],
+      "space": false,
+      "queries": [
+        "empty desert road",
+        "long straight road"
+      ]
+    },
+    {
+      "id": "S07",
+      "start": 19.0,
+      "end": 22.0,
+      "text": "WAIT, WHAT?",
+      "visual": "Glitch transition into the Sun",
+      "sfx": [
+        "digital-glitch-clear@19.0",
+        "reverse-whoosh-short-strong@19.4"
+      ],
+      "space": true,
+      "queries": [
+        "solar flare space",
+        "sun plasma eruption"
+      ]
+    },
+    {
+      "id": "S08a",
+      "start": 22.0,
+      "end": 24.5,
+      "text": "40,000 YEARS",
+      "visual": "Cut-away Sun layers (Remotion)",
+      "sfx": [
+        "riser-2s-soft@22.5"
+      ],
+      "space": true,
+      "queries": []
+    },
+    {
+      "id": "S08b",
+      "start": 24.5,
+      "end": 27.5,
+      "text": "TO ESCAPE THE CORE",
+      "visual": "Sun granulation / surface detail + counter rolling to 40,000",
+      "sfx": [
+        "boom-hit-medium@24.5"
+      ],
+      "space": true,
+      "queries": [
+        "sun granulation",
+        "sunspot"
+      ]
+    },
+    {
+      "id": "S09",
+      "start": 27.5,
+      "end": 31.5,
+      "text": "SEEN THE SUN? / OR ITS PAST?",
+      "visual": "Split screen: Sun (SEEN) vs clock running backwards (PAST), Remotion",
+      "sfx": [
+        "impact-deep-hard@27.5",
+        "time-clock-fast@29.0"
+      ],
+      "space": true,
+      "queries": []
+    },
+    {
+      "id": "S10",
+      "start": 31.5,
+      "end": 34.5,
+      "text": "NO MATTER HOW MANY / SUNRISES YOU WATCH…",
+      "visual": "Sunrise, push in to the S01 Sun shot (loop point)",
+      "sfx": [
+        "reverse-whoosh-long-soft@33.2"
+      ],
+      "space": false,
+      "queries": [
+        "sunrise ocean timelapse",
+        "sunrise horizon timelapse"
+      ]
+    }
   ],
-  "music": {"source": "Pixabay Music (manual download, no API)", "mood": "dark ambient space, slow pulse, no vocals", "level": "about -20 dB under narration/SFX"}
+  "music": {
+    "source": "Pixabay Music (manual download, no API)",
+    "mood": "dark ambient space, slow pulse, no vocals",
+    "level": "about -20 dB under narration/SFX"
+  }
 }
