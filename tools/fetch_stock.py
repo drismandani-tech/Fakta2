@@ -51,7 +51,11 @@ def main():
         path = f"{out}/{shot}.mp4"
         if os.path.exists(path):
             continue
-        urls = [pixabay_url(s["id"])] if s["source"] == "Pixabay" else coverr_url(s["id"])
+        try:
+            urls = [pixabay_url(s["id"])] if s["source"] == "Pixabay" else coverr_url(s["id"])
+        except Exception as e:  # e.g. Coverr's 50 requests/hour limit; a test render may not need this shot
+            print(f"::warning::{shot}: {s['source']} lookup failed ({type(e).__name__}); shot will be missing")
+            continue
         for n, url in enumerate(urls):
             try:
                 download(url, path)

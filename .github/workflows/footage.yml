@@ -1,9 +1,7 @@
 name: Footage search
 # Searches Pixabay -> Coverr -> NASA for every shot in videos/<slug>/shots.json and builds contact sheets.
+# Manual only: every run spends Coverr requests (limit 50/hour).
 on:
-  push:
-    branches: ["claude/**"]
-    paths: ["videos/*/shots.json", "tools/footage_search.py"]
   workflow_dispatch:
     inputs:
       slug:
