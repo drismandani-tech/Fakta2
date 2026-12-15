@@ -2,7 +2,7 @@
 """Download the chosen clips (videos/<slug>/selection.json) into public/stock/<slug>/<shot>.mp4
 and copy the needed SFX from audio/sfx-kit into public/sfx/. Keys come only from env and are never printed.
 
-    python3 tools/fetch_stock.py never-seen-the-sun
+    python3 tools/fetch_stock.py never-seen-the-sun [portrait|landscape]
 """
 import json, os, re, shutil, sys, urllib.parse, urllib.request
 
@@ -39,8 +39,13 @@ def coverr_url(i):
 
 def main():
     slug = sys.argv[1]
-    sel = json.load(open(f"videos/{slug}/selection.json"))
-    out = f"public/stock/{slug}"
+    variant = sys.argv[2] if len(sys.argv) > 2 else "portrait"
+    if variant == "landscape":
+        sel = json.load(open(f"videos/{slug}/selection-landscape.json"))
+        out = f"public/stock/{slug}-landscape"
+    else:
+        sel = json.load(open(f"videos/{slug}/selection.json"))
+        out = f"public/stock/{slug}"
     os.makedirs(out, exist_ok=True)
     for shot, s in sel.items():
         path = f"{out}/{shot}.mp4"

@@ -18,6 +18,9 @@ on:
         type: choice
         default: stills
         options: [stills, test, full]
+      variant:
+        description: "Stock set: portrait or landscape"
+        default: portrait
       frames:
         description: "Still frames (comma separated)"
         default: "15,600,1170"
@@ -33,6 +36,7 @@ jobs:
       COMP: ${{ inputs.composition || 'NeverSeenSun' }}
       FRAMES: ${{ inputs.frames || '15,600,1170' }}
       MODE: ${{ inputs.mode || 'stills' }}
+      VARIANT: ${{ inputs.variant || 'portrait' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,7 +47,7 @@ jobs:
           python-version: "3.11"
       - run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
       - name: Fetch chosen stock clips and SFX
-        run: python3 tools/fetch_stock.py "$SLUG"
+        run: python3 tools/fetch_stock.py "$SLUG" "$VARIANT"
       - name: Stills
         if: ${{ env.MODE == 'stills' }}
         run: |
@@ -54,7 +58,7 @@ jobs:
           done
       - name: Test render (first 6 s)
         if: ${{ env.MODE == 'test' }}
-        run: npx remotion render "$ENTRY" "$COMP" out/test-6s.mp4 --frames=0-179 --gl=swangle --crf=20
+        run: npx remotion render "$ENTRY" "$COMP" "out/test-6s-$COMP.mp4" --frames=0-179 --gl=swangle --crf=20
       - name: Full render
         if: ${{ env.MODE == 'full' }}
         run: npx remotion render "$ENTRY" "$COMP" "out/$SLUG.mp4" --gl=swangle --crf=18

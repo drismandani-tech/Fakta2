@@ -13,6 +13,7 @@ import {
 import { loadFont } from "@remotion/google-fonts/Montserrat";
 import plan from "../../videos/never-seen-the-sun/shots.json";
 import selection from "../../videos/never-seen-the-sun/selection.json";
+import selectionLandscape from "../../videos/never-seen-the-sun/selection-landscape.json";
 
 const { fontFamily } = loadFont("normal", { weights: ["700", "900"], subsets: ["latin"] });
 
@@ -26,9 +27,36 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 // Layout (1080x1920). Safe zone: text x 8–82% (86–886 px), y <= 76% (1459 px); subjects above 65% (1248 px).
 const TEXT_LEFT = 86;
 const TEXT_WIDTH = 800;
-// Full-screen portrait footage (cover-cropped from landscape sources).
-const BAND_TOP = 0;
-const BAND_HEIGHT = 1920;
+// Two layouts of the same video so they can be compared:
+// portrait = native vertical clips full screen; letterbox = landscape clips in a band (the old channel style).
+type Layout = {
+  variant: "portrait" | "letterbox";
+  bandTop: number;
+  bandHeight: number;
+  headlineBottom: number;
+  gradient: boolean;
+  clockPadTop: number;
+  streakTop: number;
+  streakStep: number;
+  distTop: number;
+  distLeft: number;
+  labelBottom: number;
+  clockViewBox: string;
+  stockDir: string;
+  selection: Record<string, { trim_s?: number }>;
+};
+export const PORTRAIT: Layout = {
+  variant: "portrait", bandTop: 0, bandHeight: 1920, headlineBottom: 560, gradient: true, clockPadTop: 980,
+  streakTop: 620, streakStep: 110, distTop: 900, distLeft: 160, labelBottom: 690, clockViewBox: "-150 -534 300 1067",
+  stockDir: SLUG, selection,
+};
+export const LETTERBOX: Layout = {
+  variant: "letterbox", bandTop: 500, bandHeight: 730, headlineBottom: 470, gradient: false, clockPadTop: 550,
+  streakTop: 120, streakStep: 115, distTop: 360, distLeft: 220, labelBottom: 30, clockViewBox: "-150 -203 300 406",
+  stockDir: `${SLUG}-landscape`, selection: selectionLandscape,
+};
+const LayoutCtx = React.createContext<Layout>(PORTRAIT);
+const useL = () => React.useContext(LayoutCtx);
 
 type Shot = (typeof plan.shots)[number];
 const f = (s: number) => Math.round(s * FPS);
@@ -38,15 +66,17 @@ const GRADE = "contrast(1.12) saturate(1.12) brightness(0.96)";
 
 const Clip: React.FC<{ shot: string; trim?: number; zoom?: [number, number]; len: number }> = ({
   shot,
-  trim = (selection as Record<string, { trim_s?: number }>)[shot]?.trim_s ?? 1,
+  trim,
   zoom = [1.04, 1.12],
   len,
 }) => {
   const frame = useCurrentFrame();
+  const L = useL();
+  const start = trim ?? L.selection[shot]?.trim_s ?? 1;
   return (
     <OffthreadVideo
-      src={staticFile(`stock/${SLUG}/${shot}.mp4`)}
-      startFrom={f(trim)}
+      src={staticFile(`stock/${L.stockDir}/${shot}.mp4`)}
+      startFrom={f(start)}
       muted
       style={{
         width: "100%",
@@ -66,14 +96,19 @@ const Vignette: React.FC = () => (
 );
 
 /** Middle band that holds footage and animations. */
-const Band: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div style={{ position: "absolute", left: 0, top: BAND_TOP, width: 1080, height: BAND_HEIGHT, overflow: "hidden" }}>
-    {children}
-    <Vignette />
-    {/* keeps the headline and subtitles readable over any footage */}
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.8) 80%)" }} />
-  </div>
-);
+const Band: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const L = useL();
+  return (
+    <div style={{ position: "absolute", left: 0, top: L.bandTop, width: 1080, height: L.bandHeight, overflow: "hidden" }}>
+      {children}
+      <Vignette />
+      {/* keeps the headline and subtitles readable over full-screen footage */}
+      {L.gradient ? (
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.8) 80%)" }} />
+      ) : null}
+    </div>
+  );
+};
 
 // Keep every headline line on one row inside the 800 px text column.
 const size = (line: string) => (line.length > 15 ? 62 : line.length > 10 ? 74 : 92);
@@ -81,6 +116,7 @@ const size = (line: string) => (line.length > 15 ? 62 : line.length > 10 ? 74 : 
 /** Big headline in the top band. Wipes in left to right with a short blur, like the channel's style. */
 const Headline: React.FC<{ text: string; instant?: boolean }> = ({ text, instant }) => {
   const frame = useCurrentFrame();
+  const L = useL();
   const [l1, l2] = text.split(" / ");
   const p = instant ? 1 : interpolate(frame, [0, 6], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
@@ -89,7 +125,7 @@ const Headline: React.FC<{ text: string; instant?: boolean }> = ({ text, instant
         position: "absolute",
         left: TEXT_LEFT,
         width: TEXT_WIDTH,
-        bottom: 1920 - 560,
+        bottom: 1920 - L.headlineBottom,
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-end",
@@ -206,8 +242,9 @@ const Counter: React.FC<{ to: number; len: number; suffix: string; size?: number
 /** -8:20 delay clock over the Sun. */
 const DelayClock: React.FC = () => {
   const frame = useCurrentFrame();
+  const L = useL();
   return (
-    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 980 }}>
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: L.clockPadTop }}>
       <div
         style={{
           fontFamily: "monospace",
@@ -231,6 +268,7 @@ const DelayClock: React.FC = () => {
 /** Light streaks racing across a starfield. */
 const LightStreaks: React.FC = () => {
   const frame = useCurrentFrame();
+  const L = useL();
   return (
     <AbsoluteFill>
       {[0, 1, 2, 3, 4].map((i) => {
@@ -240,7 +278,7 @@ const LightStreaks: React.FC = () => {
             key={i}
             style={{
               position: "absolute",
-              top: 620 + i * 110,
+              top: L.streakTop + i * L.streakStep,
               left: 0,
               width: 520,
               height: 6 + (i % 2) * 4,
@@ -259,15 +297,16 @@ const LightStreaks: React.FC = () => {
 /** Distance line from Earth to the (off-screen) Sun. */
 const DistanceLine: React.FC<{ len: number }> = ({ len }) => {
   const frame = useCurrentFrame();
+  const L = useL();
   const w = interpolate(frame, [6, len * 0.6], [0, 760], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 160, top: 900, width: w, borderTop: "6px dashed white" }} />
+      <div style={{ position: "absolute", left: L.distLeft, top: L.distTop, width: w, borderTop: "6px dashed white" }} />
       <div
         style={{
           position: "absolute",
-          left: 160 + w - 20,
-          top: 880,
+          left: L.distLeft + w - 20,
+          top: L.distTop - 20,
           width: 46,
           height: 46,
           borderRadius: 23,
@@ -278,8 +317,8 @@ const DistanceLine: React.FC<{ len: number }> = ({ len }) => {
       <div
         style={{
           position: "absolute",
-          left: 200,
-          top: 930,
+          left: L.distLeft + 40,
+          top: L.distTop + 30,
           fontFamily,
           fontWeight: 900,
           fontSize: 54,
@@ -326,12 +365,13 @@ const SunCutaway: React.FC<{ len: number }> = ({ len }) => {
 /** Split screen for the debate question: the Sun (SEEN) vs a clock running backwards (PAST). */
 const SeenVsPast: React.FC<{ len: number }> = ({ len }) => {
   const frame = useCurrentFrame();
+  const L = useL();
   const hand = -frame * 12;
   const label = (t: string, color: string) => (
     <div
       style={{
         position: "absolute",
-        bottom: 690,
+        bottom: L.labelBottom,
         width: "100%",
         textAlign: "center",
         fontFamily,
@@ -351,7 +391,7 @@ const SeenVsPast: React.FC<{ len: number }> = ({ len }) => {
         {label("SEEN", "white")}
       </div>
       <div style={{ position: "absolute", left: 540, top: 0, width: 540, height: "100%", background: "#0b0b0b" }}>
-        <svg width={540} height={BAND_HEIGHT} viewBox="-150 -534 300 1067">
+        <svg width={540} height={L.bandHeight} viewBox={L.clockViewBox}>
           <circle r={120} fill="none" stroke="white" strokeWidth={8} />
           {new Array(12).fill(0).map((_, i) => (
             <line key={i} x1={0} y1={-100} x2={0} y2={-112} stroke="white" strokeWidth={6} transform={`rotate(${i * 30})`} />
@@ -365,7 +405,7 @@ const SeenVsPast: React.FC<{ len: number }> = ({ len }) => {
         style={{
           position: "absolute",
           left: 540 - 60,
-          top: BAND_HEIGHT / 2 - 60,
+          top: L.bandHeight / 2 - 60,
           width: 120,
           height: 120,
           borderRadius: 60,
@@ -469,9 +509,11 @@ const Sfx: React.FC<{ cue: string }> = ({ cue }) => {
   );
 };
 
-export const NeverSeenSun: React.FC = () => {
+export const NeverSeenSun: React.FC<{ layout?: "portrait" | "letterbox" }> = ({ layout = "portrait" }) => {
   const { fps } = useVideoConfig();
+  const L = layout === "letterbox" ? LETTERBOX : PORTRAIT;
   return (
+    <LayoutCtx.Provider value={L}>
     <AbsoluteFill style={{ background: "black" }}>
       {plan.shots.map((shot, i) => {
         const from = Math.round(shot.start * fps);
@@ -482,7 +524,7 @@ export const NeverSeenSun: React.FC = () => {
             <Headline text={shot.text} instant={i === 0} />
             {i > 0 && shot.id !== "S08a" ? (
               <Sequence durationInFrames={3} layout="none">
-                <div style={{ position: "absolute", left: 0, top: BAND_TOP, width: 1080, height: BAND_HEIGHT }}>
+                <div style={{ position: "absolute", left: 0, top: L.bandTop, width: 1080, height: L.bandHeight }}>
                   <CutFlash />
                 </div>
               </Sequence>
@@ -504,5 +546,6 @@ export const NeverSeenSun: React.FC = () => {
         <Sfx key={cue} cue={cue} />
       ))}
     </AbsoluteFill>
+    </LayoutCtx.Provider>
   );
 };
