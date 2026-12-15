@@ -14,8 +14,9 @@
       ],
       "space": true,
       "queries": [
-        "sun closeup space",
-        "solar surface"
+        "sun",
+        "sun space",
+        "solar"
       ]
     },
     {
@@ -30,7 +31,8 @@
       "space": true,
       "queries": [
         "solar flare",
-        "sun corona plasma"
+        "sun fire",
+        "sun corona"
       ]
     },
     {
@@ -44,8 +46,9 @@
       ],
       "space": true,
       "queries": [
-        "stars space timelapse",
-        "starfield"
+        "stars",
+        "night sky stars",
+        "milky way"
       ]
     },
     {
@@ -59,8 +62,9 @@
       ],
       "space": true,
       "queries": [
-        "earth from space",
-        "earth orbit iss"
+        "earth space",
+        "planet earth",
+        "earth globe"
       ]
     },
     {
@@ -74,8 +78,9 @@
       ],
       "space": false,
       "queries": [
-        "sunrise arizona",
-        "sunrise desert usa"
+        "sunrise",
+        "desert sunrise",
+        "sunrise usa"
       ]
     },
     {
@@ -89,9 +94,9 @@
       ],
       "space": false,
       "queries": [
-        "sunrise new york skyline",
-        "sunrise chicago",
-        "sunrise farm usa"
+        "new york sunrise",
+        "city sunrise",
+        "sunrise skyline"
       ]
     },
     {
@@ -105,8 +110,9 @@
       ],
       "space": false,
       "queries": [
-        "interstate highway driving",
-        "highway driving day usa"
+        "highway",
+        "driving car road",
+        "freeway traffic"
       ]
     },
     {
@@ -121,8 +127,9 @@
       ],
       "space": false,
       "queries": [
-        "empty desert road",
-        "long straight road"
+        "empty road",
+        "desert road",
+        "road horizon"
       ]
     },
     {
@@ -137,8 +144,9 @@
       ],
       "space": true,
       "queries": [
-        "solar flare space",
-        "sun plasma eruption"
+        "sun closeup",
+        "fire sun",
+        "plasma"
       ]
     },
     {
@@ -164,8 +172,9 @@
       ],
       "space": true,
       "queries": [
-        "sun granulation",
-        "sunspot"
+        "sun surface",
+        "lava",
+        "fire texture"
       ]
     },
     {
@@ -192,8 +201,9 @@
       ],
       "space": false,
       "queries": [
-        "sunrise ocean timelapse",
-        "sunrise horizon timelapse"
+        "sunrise sky",
+        "sun rising",
+        "sunrise clouds"
       ]
     }
   ],
@@ -268,5 +278,6 @@
       ]
     ],
     "timing_note": "Line times come from silence detection (pauses > 0.25 s at -40 dB), mapped to the script in order; not checked by ear."
-  }
+  },
+  "orientation": "portrait (native vertical clips only, no cropping — Deri, 2026-12-15)"
 }

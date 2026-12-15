@@ -32,13 +32,16 @@ def looks_ai(tags, extra=None):
     return bool(words & AI_WORDS) or bool(extra)
 
 
+PORTRAIT = os.environ.get("PORTRAIT", "1") == "1"  # only native vertical clips (height > width)
+
+
 def pixabay(q, n):
     key = os.environ.get("PIXABAY_API_KEY")
     if not key:
         print("::warning::PIXABAY_API_KEY missing")
         return []
     url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
-        {"key": key, "q": q, "per_page": 20, "safesearch": "true"})
+        {"key": key, "q": q, "per_page": 200, "safesearch": "true"})
     out = []
     for h in get_json(url).get("hits", []):
         tags = [t for t in h.get("tags", "").split(",")]
@@ -46,7 +49,10 @@ def pixabay(q, n):
             continue
         v = h.get("videos", {})
         best = v.get("large") or v.get("medium") or {}
-        if best.get("width", 0) < 1280:
+        if PORTRAIT:
+            if not (best.get("height", 0) > best.get("width", 0) and best.get("height", 0) >= 1280):
+                continue
+        elif best.get("width", 0) < 1280:
             continue
         thumb = (v.get("medium") or {}).get("thumbnail") or (v.get("small") or {}).get("thumbnail") \
             or f"https://i.vimeocdn.com/video/{h.get('picture_id')}_640x360.jpg"
@@ -77,12 +83,14 @@ def coverr(q, n):
             print("Coverr: request budget for this run reached, skipping")
             return []
         COVERR_CALLS += 1
-        url = "https://api.coverr.co/videos?" + urllib.parse.urlencode({"query": q, "page_size": 20, "urls": "true"})
+        url = "https://api.coverr.co/videos?" + urllib.parse.urlencode({"query": q, "page_size": 100, "urls": "true"})
         data = get_json(url, {"x-api-key": key})
         json.dump(data, open(cache, "w"))
     out = []
     for h in data.get("hits", []):
         if looks_ai(h.get("tags"), h.get("is_ai_generated") or h.get("ai")):
+            continue
+        if PORTRAIT and not (h.get("is_vertical") or (h.get("max_height") or 0) > (h.get("max_width") or 0)):
             continue
         urls = h.get("urls") or {}
         out.append({"source": "Coverr", "id": str(h.get("id")), "license": "Coverr License (free, commercial use)",
@@ -96,6 +104,8 @@ def coverr(q, n):
 
 
 def nasa(q, n):
+    if PORTRAIT:
+        return []  # NASA's search API gives no frame size; its videos are landscape
     url = "https://images-api.nasa.gov/search?" + urllib.parse.urlencode({"q": q, "media_type": "video"})
     out = []
     for it in get_json(url).get("collection", {}).get("items", []):
@@ -152,7 +162,7 @@ def font(size):
 
 
 def sheet(rows, path):
-    W, TH, LAB, HEAD = 360, 203, 64, 300
+    W, TH, LAB, HEAD = (200, 356, 64, 300) if PORTRAIT else (360, 203, 64, 300)
     img = Image.new("RGB", (HEAD + 3 * (W + 12) + 12, len(rows) * (TH + LAB + 16) + 16), "#111")
     d = ImageDraw.Draw(img)
     f_big, f_small = font(22), font(14)
@@ -165,6 +175,7 @@ def sheet(rows, path):
             x = HEAD + 12 + i * (W + 12)
             try:
                 im = Image.open(io.BytesIO(get_bytes(p["thumb"]))).convert("RGB")
+                im = im.resize((W, TH)) if PORTRAIT else im
                 im.thumbnail((W, TH))
                 img.paste(im, (x, y))
             except Exception:

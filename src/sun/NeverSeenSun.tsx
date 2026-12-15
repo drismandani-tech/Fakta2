@@ -25,8 +25,9 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 // Layout (1080x1920). Safe zone: text x 8–82% (86–886 px), y <= 76% (1459 px); subjects above 65% (1248 px).
 const TEXT_LEFT = 86;
 const TEXT_WIDTH = 800;
-const BAND_TOP = 500;
-const BAND_HEIGHT = 730; // ends at 1230 px = 64%
+// Full-screen portrait footage (cover-cropped from landscape sources).
+const BAND_TOP = 0;
+const BAND_HEIGHT = 1920;
 
 type Shot = (typeof plan.shots)[number];
 const f = (s: number) => Math.round(s * FPS);
@@ -68,6 +69,8 @@ const Band: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div style={{ position: "absolute", left: 0, top: BAND_TOP, width: 1080, height: BAND_HEIGHT, overflow: "hidden" }}>
     {children}
     <Vignette />
+    {/* keeps the headline and subtitles readable over any footage */}
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.8) 80%)" }} />
   </div>
 );
 
@@ -85,7 +88,7 @@ const Headline: React.FC<{ text: string; instant?: boolean }> = ({ text, instant
         position: "absolute",
         left: TEXT_LEFT,
         width: TEXT_WIDTH,
-        bottom: 1920 - 470,
+        bottom: 1920 - 560,
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-end",
@@ -199,7 +202,7 @@ const Counter: React.FC<{ to: number; len: number; suffix: string; size?: number
 const DelayClock: React.FC = () => {
   const frame = useCurrentFrame();
   return (
-    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 40 }}>
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 980 }}>
       <div
         style={{
           fontFamily: "monospace",
@@ -232,7 +235,7 @@ const LightStreaks: React.FC = () => {
             key={i}
             style={{
               position: "absolute",
-              top: 120 + i * 115,
+              top: 620 + i * 110,
               left: 0,
               width: 520,
               height: 6 + (i % 2) * 4,
@@ -254,12 +257,12 @@ const DistanceLine: React.FC<{ len: number }> = ({ len }) => {
   const w = interpolate(frame, [6, len * 0.6], [0, 760], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 220, top: 360, width: w, borderTop: "6px dashed white" }} />
+      <div style={{ position: "absolute", left: 160, top: 900, width: w, borderTop: "6px dashed white" }} />
       <div
         style={{
           position: "absolute",
-          left: 220 + w - 20,
-          top: 340,
+          left: 160 + w - 20,
+          top: 880,
           width: 46,
           height: 46,
           borderRadius: 23,
@@ -270,8 +273,8 @@ const DistanceLine: React.FC<{ len: number }> = ({ len }) => {
       <div
         style={{
           position: "absolute",
-          left: 260,
-          top: 390,
+          left: 200,
+          top: 930,
           fontFamily,
           fontWeight: 900,
           fontSize: 54,
@@ -323,7 +326,7 @@ const SeenVsPast: React.FC<{ len: number }> = ({ len }) => {
     <div
       style={{
         position: "absolute",
-        bottom: 30,
+        bottom: 760,
         width: "100%",
         textAlign: "center",
         fontFamily,
@@ -343,7 +346,7 @@ const SeenVsPast: React.FC<{ len: number }> = ({ len }) => {
         {label("SEEN", "white")}
       </div>
       <div style={{ position: "absolute", left: 540, top: 0, width: 540, height: "100%", background: "#0b0b0b" }}>
-        <svg width={540} height={BAND_HEIGHT - 120} viewBox="-150 -150 300 300">
+        <svg width={540} height={BAND_HEIGHT} viewBox="-150 -534 300 1067">
           <circle r={120} fill="none" stroke="white" strokeWidth={8} />
           {new Array(12).fill(0).map((_, i) => (
             <line key={i} x1={0} y1={-100} x2={0} y2={-112} stroke="white" strokeWidth={6} transform={`rotate(${i * 30})`} />

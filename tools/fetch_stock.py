@@ -22,8 +22,8 @@ def download(url, path):
 def pixabay_url(i):
     d = get_json("https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": os.environ["PIXABAY_API_KEY"], "id": i}))
     v = d["hits"][0]["videos"]
-    # 1080p is enough for a 1080-wide band; avoid 4K downloads
-    for k in ("medium", "large", "small"):
+    # Portrait cover-crop needs the biggest source (a 16:9 frame is cropped to 9:16).
+    for k in ("large", "medium", "small"):
         if v.get(k, {}).get("url") and v[k].get("width", 0) >= 1280:
             return v[k]["url"]
     return v["large"]["url"]
