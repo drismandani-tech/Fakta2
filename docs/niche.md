@@ -3,12 +3,16 @@
 Decided by Deri on 2026-12-15.
 
 ## Niche
-**Reality glitches**: strange, slightly unsettling science facts about *you* (brain, body, perception)
-and about the world (nature, space, extreme places), told for a US audience.
+**Space & physics, about *you***: mind-bending facts about the universe, gravity, light and time,
+always tied back to the viewer's own body and life in the US (miles, mph, °F, US places).
 
-- Title patterns that already work on the channel: "Why You/Your …" and "The X Is Actually …" / "The Most …".
+- Keeps the OutlierGrid tone ("bend reality", "you" hooks, dark high-contrast look).
+- Title patterns that already work on the channel: "Why You/Your …", "The X Is Actually …", "The Most …".
+- Main free footage source: NASA images/video (public domain; no NASA logo or insignia in frame),
+  plus Pixabay and our own Remotion animations for scale and diagrams.
 - Every claim needs a named source (see `videos/<slug>/sources.md`).
-- Avoid topics that touch on suicide or self-harm, and no health advice.
+- Risk to manage: competition is high and "zoom out to the galaxy" shots get repetitive, so every
+  video needs its own visual idea and story angle.
 
 ## Why (channel data, YouTube Studio, 2026-12-15)
 - 35.1K lifetime views; 92.7% from the Shorts feed; 64.4% of viewers swiped away.
