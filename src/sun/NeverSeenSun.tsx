@@ -83,7 +83,7 @@ const Clip: React.FC<{ shot: string; trim?: number; zoom?: [number, number]; len
         height: "100%",
         objectFit: "cover",
         filter: GRADE,
-        scale: interpolate(frame, [0, len], zoom, clamp),
+        transform: `scale(${interpolate(frame, [0, len], zoom, clamp)})`,
       }}
     />
   );
@@ -255,7 +255,7 @@ const DelayClock: React.FC = () => {
           padding: "6px 28px",
           borderRadius: 14,
           border: `4px solid ${ACCENT}`,
-          scale: interpolate(frame, [0, 8], [1.3, 1], { ...clamp, easing: Easing.out(Easing.back(2)) }),
+          transform: `scale(${interpolate(frame, [0, 8], [1.3, 1], { ...clamp, easing: Easing.out(Easing.back(2)) })})`,
         }}
       >
         −8:20
@@ -339,7 +339,7 @@ const SunCutaway: React.FC<{ len: number }> = ({ len }) => {
   const draw = interpolate(frame, [4, len], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ background: "black", alignItems: "center", justifyContent: "center" }}>
-      <svg width={700} height={700} viewBox="-350 -350 700 700" style={{ scale: interpolate(frame, [0, len], [0.9, 1.05], clamp) }}>
+      <svg width={700} height={700} viewBox="-350 -350 700 700" style={{ transform: `scale(${interpolate(frame, [0, len], [0.9, 1.05], clamp)})` }}>
         <circle r={330} fill="#c2410c" />
         <circle r={250} fill="#ea580c" />
         <circle r={110} fill="#fde68a" />
@@ -417,7 +417,9 @@ const SeenVsPast: React.FC<{ len: number }> = ({ len }) => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          scale: interpolate(frame, [0, 8], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2.5)) }),
+          zIndex: 10,
+          // transform (not the CSS `scale` property): the badge blinked every other frame on CI renders
+          transform: `translateZ(0) scale(${interpolate(frame, [0, 8], [0.01, 1], { ...clamp, easing: Easing.out(Easing.back(2.5)) })})`,
         }}
       >
         VS

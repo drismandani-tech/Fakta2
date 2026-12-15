@@ -24,6 +24,9 @@ on:
       frames:
         description: "Still frames (comma separated)"
         default: "15,600,1170"
+      range:
+        description: "Frame range for test mode"
+        default: "0-179"
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -37,6 +40,7 @@ jobs:
       FRAMES: ${{ inputs.frames || '15,600,1170' }}
       MODE: ${{ inputs.mode || 'stills' }}
       VARIANT: ${{ inputs.variant || 'portrait' }}
+      RANGE: ${{ inputs.range || '0-179' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,9 +60,9 @@ jobs:
           for f in "${FR[@]}"; do
             npx remotion still "$ENTRY" "$COMP" "out/still-$f.png" --frame="$f" --gl=swangle
           done
-      - name: Test render (first 6 s)
+      - name: Test render (frame range, default first 6 s)
         if: ${{ env.MODE == 'test' }}
-        run: npx remotion render "$ENTRY" "$COMP" "out/test-6s-$COMP.mp4" --frames=0-179 --gl=swangle --crf=20
+        run: npx remotion render "$ENTRY" "$COMP" "out/test-6s-$COMP.mp4" --frames="$RANGE" --gl=swangle --crf=20
       - name: Full render
         if: ${{ env.MODE == 'full' }}
         run: npx remotion render "$ENTRY" "$COMP" "out/$SLUG.mp4" --gl=swangle --crf=18
