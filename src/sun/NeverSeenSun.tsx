@@ -12,6 +12,7 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
 import plan from "../../videos/never-seen-the-sun/shots.json";
+import selection from "../../videos/never-seen-the-sun/selection.json";
 
 const { fontFamily } = loadFont("normal", { weights: ["700", "900"], subsets: ["latin"] });
 
@@ -37,7 +38,7 @@ const GRADE = "contrast(1.12) saturate(1.12) brightness(0.96)";
 
 const Clip: React.FC<{ shot: string; trim?: number; zoom?: [number, number]; len: number }> = ({
   shot,
-  trim = 1,
+  trim = (selection as Record<string, { trim_s?: number }>)[shot]?.trim_s ?? 1,
   zoom = [1.04, 1.12],
   len,
 }) => {
@@ -342,7 +343,7 @@ const SeenVsPast: React.FC<{ len: number }> = ({ len }) => {
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", left: 0, top: 0, width: 540, height: "100%", overflow: "hidden" }}>
-        <Clip shot="S01" trim={8} len={len} />
+        <Clip shot="S01" trim={1} len={len} />
         {label("SEEN", "white")}
       </div>
       <div style={{ position: "absolute", left: 540, top: 0, width: 540, height: "100%", background: "#0b0b0b" }}>
@@ -387,7 +388,7 @@ const LoopOut: React.FC<{ len: number }> = ({ len }) => {
   const handoff = 10; // frames
   return (
     <AbsoluteFill>
-      <Clip shot="S10" trim={2} zoom={[1.05, 1.6]} len={len} />
+      <Clip shot="S10" zoom={[1.05, 1.6]} len={len} />
       <Sequence from={len - handoff} layout="none">
         <AbsoluteFill style={{ opacity: interpolate(frame, [len - handoff, len - 2], [0, 1], clamp) }}>
           {/* same clip, trim and zoom as frame 0 of S01 */}
@@ -448,9 +449,6 @@ const visualFor = (shot: Shot, len: number): React.ReactNode => {
       return <SeenVsPast len={len} />;
     case "S10":
       return <LoopOut len={len} />;
-    case "S06a":
-      // skip the dark overpass at the start of this clip
-      return <Clip shot="S06a" trim={5} len={len} />;
     default:
       return <Clip shot={shot.id} len={len} />;
   }
