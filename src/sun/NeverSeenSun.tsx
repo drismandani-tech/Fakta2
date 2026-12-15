@@ -101,6 +101,10 @@ const Headline: React.FC<{ text: string; instant?: boolean }> = ({ text, instant
         color: "white",
         lineHeight: 1.02,
         rotate: "-1.5deg",
+        // readable over bright footage (the orange line sits on an orange Sun)
+        WebkitTextStroke: "3px rgba(0,0,0,0.85)",
+        paintOrder: "stroke fill",
+        textShadow: "0 6px 24px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.9)",
         clipPath: `inset(0 ${(1 - p) * 100}% 0 0)`,
         filter: `blur(${(1 - p) * 8}px)`,
       }}
@@ -327,7 +331,7 @@ const SeenVsPast: React.FC<{ len: number }> = ({ len }) => {
     <div
       style={{
         position: "absolute",
-        bottom: 760,
+        bottom: 690,
         width: "100%",
         textAlign: "center",
         fontFamily,
