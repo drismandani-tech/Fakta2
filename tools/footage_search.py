@@ -175,7 +175,6 @@ def sheet(rows, path):
             x = HEAD + 12 + i * (W + 12)
             try:
                 im = Image.open(io.BytesIO(get_bytes(p["thumb"]))).convert("RGB")
-                im = im.resize((W, TH)) if PORTRAIT else im
                 im.thumbnail((W, TH))
                 img.paste(im, (x, y))
             except Exception:
