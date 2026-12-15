@@ -63,10 +63,10 @@ jobs:
         if: ${{ env.MODE == 'full' }}
         run: npx remotion render "$ENTRY" "$COMP" "out/$SLUG.mp4" --gl=swangle --crf=18
       - name: Print outputs to the log (artifact downloads are blocked in the cloud session)
-        if: ${{ env.MODE != 'full' }}
         run: |
           for f in out/*; do
-            echo "=====B64-BEGIN $(basename "$f")====="; base64 -w 0 "$f"; echo; echo "=====B64-END====="
+            ls -la "$f"; sha256sum "$f"
+            echo "=====B64-BEGIN $(basename "$f")====="; base64 -w 1000000 "$f"; echo "=====B64-END====="
           done
       - uses: actions/upload-artifact@v4
         with:
