@@ -54,13 +54,13 @@ type Layout = {
 export const PORTRAIT: Layout = {
   variant: "portrait", bandTop: 0, bandHeight: 1920, headlineBottom: 480, gradient: true, clockPadTop: 980,
   streakTop: 620, streakStep: 110, distTop: 900, distLeft: 160, labelBottom: 740, clockViewBox: "-150 -470 300 1067",
-  headlineLineHeight: 1.14, clockCenterY: 846, subBottomY: 1390,
+  headlineLineHeight: 1.14, clockCenterY: 846, subBottomY: 1392,
   stockDir: SLUG, selection,
 };
 export const LETTERBOX: Layout = {
   variant: "letterbox", bandTop: 500, bandHeight: 730, headlineBottom: 470, gradient: false, clockPadTop: 550,
   streakTop: 120, streakStep: 115, distTop: 360, distLeft: 220, labelBottom: 30, clockViewBox: "-150 -203 300 406",
-  headlineLineHeight: 1.02, subTop: 1262, clockCenterY: 365,
+  headlineLineHeight: 1.02, subBottomY: 1398, clockCenterY: 365,
   stockDir: `${SLUG}-landscape`, selection: selectionLandscape,
 };
 const LayoutCtx = React.createContext<Layout>(PORTRAIT);
@@ -161,9 +161,23 @@ const Headline: React.FC<{ text: string; instant?: boolean }> = ({ text, instant
 };
 
 /** Spoken line as a subtitle under the band, for viewers watching muted. */
-const Subtitle: React.FC<{ text: string }> = ({ text }) => {
+/**
+ * Spoken line as a karaoke subtitle, for viewers watching muted. Words pop in as they are spoken and the
+ * current word is highlighted. Word times are estimated from character counts (with extra weight for
+ * "..." pauses), because the voiceover has line timings only.
+ */
+const Subtitle: React.FC<{ text: string; speakFrames: number }> = ({ text, speakFrames }) => {
   const frame = useCurrentFrame();
   const L = useL();
+  const words = text.replace(/\.\.\./g, "…").split(" ");
+  const weight = (w: string) => w.length + 2 + (w.endsWith("…") ? 8 : /[.,?!]$/.test(w) ? 3 : 0);
+  const total = words.reduce((a, w) => a + weight(w), 0);
+  let acc = 0;
+  const starts = words.map((w) => {
+    const t = (acc / total) * speakFrames;
+    acc += weight(w);
+    return t;
+  });
   return (
     <div
       style={{
@@ -173,15 +187,36 @@ const Subtitle: React.FC<{ text: string }> = ({ text }) => {
         ...(L.subBottomY ? { bottom: 1920 - L.subBottomY } : { top: L.subTop }),
         textAlign: "center",
         fontFamily,
-        fontWeight: 700,
-        fontSize: 46,
-        lineHeight: L.variant === "portrait" ? 1.3 : 1.2,
+        fontWeight: 800,
+        fontSize: 44,
+        lineHeight: L.variant === "portrait" ? 1.28 : 1.18,
         color: "white",
-        opacity: interpolate(frame, [0, 4], [0, 1], clamp),
+        WebkitTextStroke: "2px rgba(0,0,0,0.85)",
+        paintOrder: "stroke fill",
         textShadow: "0 3px 10px rgba(0,0,0,0.9)",
       }}
     >
-      {text}
+      {words.map((w, i) => {
+        const local = frame - starts[i];
+        const next = i + 1 < words.length ? starts[i + 1] : speakFrames;
+        const active = frame >= starts[i] && frame < next + 2;
+        const pop = interpolate(local, [0, 4], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) });
+        return (
+          <span
+            key={i}
+            style={{
+              display: "inline-block",
+              margin: "0 5px",
+              // upcoming words wait dimmed in place (stable layout), then pop up when spoken
+              opacity: interpolate(frame, [0, 3], [0, 1], clamp) * (0.32 + 0.68 * interpolate(local, [0, 2], [0, 1], clamp)),
+              transform: `translateY(${(1 - pop) * 10}px) scale(${0.9 + pop * 0.1 + (active ? 0.08 : 0)})`,
+              color: active ? ACCENT : "white",
+            }}
+          >
+            {w}
+          </span>
+        );
+      })}
     </div>
   );
 };
@@ -547,7 +582,7 @@ export const NeverSeenSun: React.FC<{ layout?: "portrait" | "letterbox" }> = ({ 
 
       {plan.voiceover.lines.map(([start, end, text], i) => (
         <Sequence key={`sub${i}`} name={`sub${i}`} from={Math.round(Number(start) * fps)} durationInFrames={Math.round((Number(end) - Number(start)) * fps) + 6} layout="none">
-          <Subtitle text={String(text)} />
+          <Subtitle text={String(text)} speakFrames={(Number(end) - Number(start)) * fps} />
         </Sequence>
       ))}
 
