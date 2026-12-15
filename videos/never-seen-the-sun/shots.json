@@ -78,9 +78,10 @@
       ],
       "space": false,
       "queries": [
-        "sunrise",
-        "desert sunrise",
-        "sunrise usa"
+        "monument valley",
+        "grand canyon sunrise",
+        "arizona",
+        "utah desert"
       ]
     },
     {
@@ -127,9 +128,10 @@
       ],
       "space": false,
       "queries": [
-        "empty road",
-        "desert road",
-        "road horizon"
+        "route 66",
+        "road trip",
+        "straight road",
+        "road aerial"
       ]
     },
     {
@@ -144,9 +146,10 @@
       ],
       "space": true,
       "queries": [
-        "sun closeup",
-        "fire sun",
-        "plasma"
+        "solar",
+        "star space",
+        "sun space",
+        "sun flare"
       ]
     },
     {
@@ -172,9 +175,10 @@
       ],
       "space": true,
       "queries": [
-        "sun surface",
-        "lava",
-        "fire texture"
+        "sun",
+        "solar surface",
+        "burning",
+        "molten"
       ]
     },
     {
