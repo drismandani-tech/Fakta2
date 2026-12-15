@@ -10,6 +10,8 @@ always tied back to the viewer's own body and life in the US (miles, mph, °F, U
 - Title patterns that already work on the channel: "Why You/Your …", "The X Is Actually …", "The Most …".
 - Main free footage source: NASA images/video (public domain; no NASA logo or insignia in frame),
   plus Pixabay and our own Remotion animations for scale and diagrams.
+- Every video plants one honest debate question (no single right answer, no fake controversy) near
+  the end, plus a pinned comment that splits viewers into two sides, to drive comments.
 - Every claim needs a named source (see `videos/<slug>/sources.md`).
 - Risk to manage: competition is high and "zoom out to the galaxy" shots get repetitive, so every
   video needs its own visual idea and story angle.
