@@ -1,4 +1,115 @@
 {
   "_note": "Stock files are NOT committed. One entry per downloaded file: source, id, license, url, author, video.",
-  "items": []
+  "items": [
+    {
+      "video": "never-seen-the-sun",
+      "shot": "S01",
+      "source": "Pixabay",
+      "id": "2172",
+      "license": "Pixabay Content License",
+      "url": "https://pixabay.com/videos/id-2172/",
+      "author": "eikira",
+      "file": "public/stock/never-seen-the-sun/S01.mp4"
+    },
+    {
+      "video": "never-seen-the-sun",
+      "shot": "S02",
+      "source": "Pixabay",
+      "id": "144769",
+      "license": "Pixabay Content License",
+      "url": "https://pixabay.com/videos/id-144769/",
+      "author": "olenchic",
+      "file": "public/stock/never-seen-the-sun/S02.mp4"
+    },
+    {
+      "video": "never-seen-the-sun",
+      "shot": "S03",
+      "source": "Pixabay",
+      "id": "176986",
+      "license": "Pixabay Content License",
+      "url": "https://pixabay.com/videos/id-176986/",
+      "author": "BlenderTimer",
+      "file": "public/stock/never-seen-the-sun/S03.mp4"
+    },
+    {
+      "video": "never-seen-the-sun",
+      "shot": "S04",
+      "source": "Pixabay",
+      "id": "15299",
+      "license": "Pixabay Content License",
+      "url": "https://pixabay.com/videos/id-15299/",
+      "author": "RPXStudio",
+      "file": "public/stock/never-seen-the-sun/S04.mp4"
+    },
+    {
+      "video": "never-seen-the-sun",
+      "shot": "S05a",
+      "source": "Pixabay",
+      "id": "87253",
+      "license": "Pixabay Content License",
+      "url": "https://pixabay.com/videos/id-87253/",
+      "author": "10933357",
+      "file": "public/stock/never-seen-the-sun/S05a.mp4"
+    },
+    {
+      "video": "never-seen-the-sun",
+      "shot": "S05b",
+      "source": "Pixabay",
+      "id": "272515",
+      "license": "Pixabay Content License",
+      "url": "https://pixabay.com/videos/id-272515/",
+      "author": "TungArt7",
+      "file": "public/stock/never-seen-the-sun/S05b.mp4"
+    },
+    {
+      "video": "never-seen-the-sun",
+      "shot": "S06a",
+      "source": "Coverr",
+      "id": "MBGb8DHsR9",
+      "license": "Coverr License (free, commercial use)",
+      "url": "https://coverr.co/videos/highway-signs-to-california-destinations",
+      "author": null,
+      "file": "public/stock/never-seen-the-sun/S06a.mp4"
+    },
+    {
+      "video": "never-seen-the-sun",
+      "shot": "S06b",
+      "source": "Coverr",
+      "id": "oHc3M7d6Yv",
+      "license": "Coverr License (free, commercial use)",
+      "url": "https://coverr.co/videos/car-driving-through-the-desert-ohc3m7d6yv",
+      "author": null,
+      "file": "public/stock/never-seen-the-sun/S06b.mp4"
+    },
+    {
+      "video": "never-seen-the-sun",
+      "shot": "S07",
+      "source": "Pixabay",
+      "id": "56995",
+      "license": "Pixabay Content License",
+      "url": "https://pixabay.com/videos/id-56995/",
+      "author": "SYG_Anime",
+      "file": "public/stock/never-seen-the-sun/S07.mp4"
+    },
+    {
+      "video": "never-seen-the-sun",
+      "shot": "S08b",
+      "source": "Pixabay",
+      "id": "53882",
+      "license": "Pixabay Content License",
+      "url": "https://pixabay.com/videos/id-53882/",
+      "author": "SYG_Anime",
+      "file": "public/stock/never-seen-the-sun/S08b.mp4"
+    },
+    {
+      "video": "never-seen-the-sun",
+      "shot": "S10",
+      "source": "Pixabay",
+      "id": "7127",
+      "license": "Pixabay Content License",
+      "url": "https://pixabay.com/videos/id-7127/",
+      "author": "Hans",
+      "file": "public/stock/never-seen-the-sun/S10.mp4"
+    }
+  ]
 }

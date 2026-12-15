@@ -22,3 +22,6 @@ stock/
 __pycache__/
 *.pyc
 .venv/
+
+# copied at build time
+public/sfx/

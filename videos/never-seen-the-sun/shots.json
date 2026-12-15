@@ -1,12 +1,12 @@
 {
   "video": "never-seen-the-sun",
   "fps": 30,
-  "duration_s": 34.5,
+  "duration_s": 39.4,
   "shots": [
     {
       "id": "S01",
-      "start": 0.0,
-      "end": 2.5,
+      "start": 0,
+      "end": 2.45,
       "text": "YOU HAVE NEVER / SEEN THE SUN",
       "visual": "Sun surface close-up, full frame at frame 0",
       "sfx": [
@@ -20,8 +20,8 @@
     },
     {
       "id": "S02",
-      "start": 2.5,
-      "end": 5.0,
+      "start": 2.45,
+      "end": 5.5,
       "text": "ONLY HOW IT LOOKED / 8 MINUTES AGO",
       "visual": "Different Sun shot + clock -8:20 overlay (Remotion)",
       "sfx": [
@@ -35,8 +35,8 @@
     },
     {
       "id": "S03",
-      "start": 5.0,
-      "end": 8.0,
+      "start": 5.5,
+      "end": 9.5,
       "text": "670,000,000 MPH",
       "visual": "Starfield + light streak animation (Remotion)",
       "sfx": [
@@ -50,8 +50,8 @@
     },
     {
       "id": "S04",
-      "start": 8.0,
-      "end": 11.5,
+      "start": 9.5,
+      "end": 13.0,
       "text": "93 MILLION MILES / (150 MILLION KM)",
       "visual": "Earth from orbit + distance line drawing to the Sun (Remotion)",
       "sfx": [
@@ -65,8 +65,8 @@
     },
     {
       "id": "S05a",
-      "start": 11.5,
-      "end": 13.3,
+      "start": 13.0,
+      "end": 15.8,
       "text": "EVERY SUNRISE",
       "visual": "Sunrise over US desert",
       "sfx": [
@@ -80,8 +80,8 @@
     },
     {
       "id": "S05b",
-      "start": 13.3,
-      "end": 15.0,
+      "start": 15.8,
+      "end": 18.0,
       "text": "8 MINUTES OLD",
       "visual": "Sunrise over US city / farmland",
       "sfx": [
@@ -96,8 +96,8 @@
     },
     {
       "id": "S06a",
-      "start": 15.0,
-      "end": 17.0,
+      "start": 18.0,
+      "end": 20.2,
       "text": "70 MPH (113 KM/H)",
       "visual": "Highway driving POV, daytime",
       "sfx": [
@@ -111,8 +111,8 @@
     },
     {
       "id": "S06b",
-      "start": 17.0,
-      "end": 19.0,
+      "start": 20.2,
+      "end": 22.2,
       "text": "150 YEARS",
       "visual": "Endless road toward the horizon + year counter (Remotion)",
       "sfx": [
@@ -127,8 +127,8 @@
     },
     {
       "id": "S07",
-      "start": 19.0,
-      "end": 22.0,
+      "start": 22.2,
+      "end": 25.8,
       "text": "WAIT, WHAT?",
       "visual": "Glitch transition into the Sun",
       "sfx": [
@@ -143,8 +143,8 @@
     },
     {
       "id": "S08a",
-      "start": 22.0,
-      "end": 24.5,
+      "start": 25.8,
+      "end": 28.9,
       "text": "40,000 YEARS",
       "visual": "Cut-away Sun layers (Remotion)",
       "sfx": [
@@ -155,8 +155,8 @@
     },
     {
       "id": "S08b",
-      "start": 24.5,
-      "end": 27.5,
+      "start": 28.9,
+      "end": 32.2,
       "text": "TO ESCAPE THE CORE",
       "visual": "Sun granulation / surface detail + counter rolling to 40,000",
       "sfx": [
@@ -170,8 +170,8 @@
     },
     {
       "id": "S09",
-      "start": 27.5,
-      "end": 31.5,
+      "start": 32.2,
+      "end": 36.7,
       "text": "SEEN THE SUN? / OR ITS PAST?",
       "visual": "Split screen: Sun (SEEN) vs clock running backwards (PAST), Remotion",
       "sfx": [
@@ -183,9 +183,9 @@
     },
     {
       "id": "S10",
-      "start": 31.5,
-      "end": 34.5,
-      "text": "NO MATTER HOW MANY / SUNRISES YOU WATCH…",
+      "start": 36.7,
+      "end": 39.4,
+      "text": "NO MATTER HOW / MANY SUNRISES…",
       "visual": "Sunrise, push in to the S01 Sun shot (loop point)",
       "sfx": [
         "reverse-whoosh-long-soft@33.2"
@@ -201,5 +201,68 @@
     "source": "Pixabay Music (manual download, no API)",
     "mood": "dark ambient space, slow pulse, no vocals",
     "level": "about -20 dB under narration/SFX"
+  },
+  "voiceover": {
+    "file": "public/vo/never-seen-the-sun.mp3",
+    "source": "ElevenLabs (supplied by Deri), voice 'Sully'",
+    "lufs": -17.9,
+    "lines": [
+      [
+        0.0,
+        2.11,
+        "You have never seen the Sun."
+      ],
+      [
+        2.79,
+        5.12,
+        "Only how it looked... eight minutes ago."
+      ],
+      [
+        5.88,
+        9.27,
+        "Sunlight moves at 670 million miles per hour."
+      ],
+      [
+        9.75,
+        12.8,
+        "But the Sun is 93 million miles away."
+      ],
+      [
+        13.24,
+        17.69,
+        "So every sunrise you've ever watched... was already eight minutes old."
+      ],
+      [
+        18.24,
+        21.97,
+        "Driving there at 70 miles per hour? About 150 years."
+      ],
+      [
+        22.37,
+        23.09,
+        "Wait, what?"
+      ],
+      [
+        23.42,
+        25.63,
+        "That light didn't even start at the surface."
+      ],
+      [
+        25.96,
+        31.96,
+        "NASA estimates its energy spent about 40,000 years... working its way out from the Sun's core."
+      ],
+      [
+        32.54,
+        36.49,
+        "So be honest. Did you ever see the Sun... or just its past?"
+      ],
+      [
+        36.91,
+        39.39,
+        "Because no matter how many sunrises you watch..."
+      ]
+    ],
+    "timing_note": "Line times come from silence detection (pauses > 0.25 s at -40 dB), mapped to the script in order; not checked by ear."
   }
 }

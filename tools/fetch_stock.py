@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Download the chosen clips (videos/<slug>/selection.json) into public/stock/<slug>/<shot>.mp4
+and copy the needed SFX from audio/sfx-kit into public/sfx/. Keys come only from env and are never printed.
+
+    python3 tools/fetch_stock.py never-seen-the-sun
+"""
+import json, os, re, shutil, sys, urllib.parse, urllib.request
+
+UA = {"User-Agent": "fakta2-fetch/1.0"}
+
+
+def get_json(url, headers=None):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, **(headers or {})}), timeout=60) as r:
+        return json.load(r)
+
+
+def download(url, path):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r, open(path, "wb") as f:
+        shutil.copyfileobj(r, f)
+
+
+def pixabay_url(i):
+    d = get_json("https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": os.environ["PIXABAY_API_KEY"], "id": i}))
+    v = d["hits"][0]["videos"]
+    # 1080p is enough for a 1080-wide band; avoid 4K downloads
+    for k in ("medium", "large", "small"):
+        if v.get(k, {}).get("url") and v[k].get("width", 0) >= 1280:
+            return v[k]["url"]
+    return v["large"]["url"]
+
+
+def coverr_url(i):
+    d = get_json(f"https://api.coverr.co/videos/{i}?urls=true", {"x-api-key": os.environ["COVERR_API_KEY"]})
+    if d.get("is_ai_generated") or d.get("ai"):
+        sys.exit(f"Coverr {i} is labelled AI-generated: rejected")
+    u = d.get("urls") or {}
+    return u.get("mp4_download") or u.get("mp4") or u.get("mp4_preview")
+
+
+def main():
+    slug = sys.argv[1]
+    sel = json.load(open(f"videos/{slug}/selection.json"))
+    out = f"public/stock/{slug}"
+    os.makedirs(out, exist_ok=True)
+    for shot, s in sel.items():
+        path = f"{out}/{shot}.mp4"
+        if os.path.exists(path):
+            continue
+        url = pixabay_url(s["id"]) if s["source"] == "Pixabay" else coverr_url(s["id"])
+        download(url, path)
+        print(f"{shot}: {s['source']} #{s['id']} ok")
+    shots = json.load(open(f"videos/{slug}/shots.json"))["shots"]
+    os.makedirs("public/sfx", exist_ok=True)
+    for sh in shots:
+        for cue in sh.get("sfx", []):
+            name = cue.split("@")[0]
+            hits = [os.path.join(r, f) for r, _, fs in os.walk("audio/sfx-kit/sounds") for f in fs if f == name + ".wav"]
+            if hits:
+                shutil.copy(hits[0], f"public/sfx/{name}.wav")
+            else:
+                print(f"::warning::SFX {name} not found")
+
+
+if __name__ == "__main__":
+    main()

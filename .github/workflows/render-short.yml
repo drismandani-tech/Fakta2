@@ -1,0 +1,70 @@
+name: Render short
+# stills: 3 review stills | test: first 6 seconds | full: whole video
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/render-short.yml"]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Video folder under videos/"
+        default: never-seen-the-sun
+      entry:
+        description: "Remotion entry file"
+        default: src/sun/index.tsx
+      composition:
+        default: NeverSeenSun
+      mode:
+        type: choice
+        default: stills
+        options: [stills, test, full]
+      frames:
+        description: "Still frames (comma separated)"
+        default: "15,600,1170"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    env:
+      # Keys come only from repo secrets. Never echo or print them.
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
+      SLUG: ${{ inputs.slug || 'never-seen-the-sun' }}
+      ENTRY: ${{ inputs.entry || 'src/sun/index.tsx' }}
+      COMP: ${{ inputs.composition || 'NeverSeenSun' }}
+      FRAMES: ${{ inputs.frames || '15,600,1170' }}
+      MODE: ${{ inputs.mode || 'stills' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+      - name: Fetch chosen stock clips and SFX
+        run: python3 tools/fetch_stock.py "$SLUG"
+      - name: Stills
+        if: ${{ env.MODE == 'stills' }}
+        run: |
+          mkdir -p out
+          IFS=',' read -ra FR <<< "$FRAMES"
+          for f in "${FR[@]}"; do
+            npx remotion still "$ENTRY" "$COMP" "out/still-$f.png" --frame="$f" --gl=swangle
+          done
+      - name: Test render (first 6 s)
+        if: ${{ env.MODE == 'test' }}
+        run: npx remotion render "$ENTRY" "$COMP" out/test-6s.mp4 --frames=0-179 --gl=swangle --crf=20
+      - name: Full render
+        if: ${{ env.MODE == 'full' }}
+        run: npx remotion render "$ENTRY" "$COMP" "out/$SLUG.mp4" --gl=swangle --crf=18
+      - name: Print outputs to the log (artifact downloads are blocked in the cloud session)
+        if: ${{ env.MODE != 'full' }}
+        run: |
+          for f in out/*; do
+            echo "=====B64-BEGIN $(basename "$f")====="; base64 -w 0 "$f"; echo; echo "=====B64-END====="
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ env.MODE }}
+          path: out/*
