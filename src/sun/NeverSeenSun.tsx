@@ -559,7 +559,26 @@ export const NeverSeenSunThumb: React.FC = () => (
       <Band>
         <Clip shot="S01" trim={1} zoom={[1.08, 1.08]} len={1} />
       </Band>
-      <Headline text="NEVER / SEEN IT" instant />
+      <div
+        style={{
+          position: "absolute",
+          left: TEXT_LEFT,
+          width: TEXT_WIDTH,
+          top: 170,
+          textAlign: "center",
+          fontFamily,
+          fontWeight: 900,
+          lineHeight: 0.98,
+          color: "white",
+          rotate: "-2deg",
+          WebkitTextStroke: "5px rgba(0,0,0,0.9)",
+          paintOrder: "stroke fill",
+          textShadow: "0 10px 36px rgba(0,0,0,1), 0 0 6px rgba(0,0,0,1)",
+        }}
+      >
+        <div style={{ fontSize: 190 }}>NEVER</div>
+        <div style={{ fontSize: 150, color: ACCENT }}>SEEN IT</div>
+      </div>
     </AbsoluteFill>
   </LayoutCtx.Provider>
 );
