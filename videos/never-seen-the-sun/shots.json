@@ -198,9 +198,13 @@
     }
   ],
   "music": {
-    "source": "Pixabay Music (manual download, no API)",
-    "mood": "dark ambient space, slow pulse, no vocals",
-    "level": "about -20 dB under narration/SFX"
+    "source": "YouTube Audio Library (Deri's library, see audio/MUSIC.md)",
+    "track": "down-the-rabbit-hole-the-grey-room-density-time",
+    "title": "Down The Rabbit Hole — The Grey Room / Density & Time",
+    "alt": "future-anno-domini-beats",
+    "start_s": 0,
+    "gain_db": -16,
+    "why": "darkest steady track in the library (532 Hz centroid, low dynamics, ~72 BPM)"
   },
   "voiceover": {
     "file": "public/vo/never-seen-the-sun.mp3",

@@ -44,6 +44,8 @@ Animated explainer Shorts built with Remotion (`src/index.tsx` 2D, `src/index3d.
 2. `audio/sfx-kit/` (wyzowl/sfx-kit, CC0)
 3. Earshot
 4. Openverse — commercial-use licenses only.
+- Background music: Deri's YouTube Audio Library set (see `audio/MUSIC.md`; files live in the project's
+  shared files, never in this public repo).
 
 ### Assets
 - Allowed: Kenney, Quaternius, KayKit, Poly Haven, ambientCG, Open Peeps, Poly Pizza (CC0 / CC-BY only).

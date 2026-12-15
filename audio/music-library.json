@@ -1,0 +1,762 @@
+[
+  {
+    "slug": "a-dyin-breed-the-grey-room-density-time",
+    "title": "A Dyin Breed",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 181,
+    "bpm_est": 68,
+    "brightness_hz": 1109,
+    "dynamics_cv": 0.55,
+    "lufs": -11.3,
+    "tags": [
+      "neutral",
+      "varied",
+      "slow"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/a-dyin-breed-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "a-stroll-the-grey-room-density-time",
+    "title": "A Stroll",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 184,
+    "bpm_est": 76,
+    "brightness_hz": 917,
+    "dynamics_cv": 0.55,
+    "lufs": -10.2,
+    "tags": [
+      "dark",
+      "varied",
+      "slow"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/a-stroll-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "abroad-again-jeremy-blake",
+    "title": "Abroad Again",
+    "artist": "Jeremy Blake",
+    "duration_s": 219,
+    "bpm_est": 185,
+    "brightness_hz": 2098,
+    "dynamics_cv": 0.52,
+    "lufs": -9.2,
+    "tags": [
+      "bright",
+      "varied",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/abroad-again-jeremy-blake.mp3"
+  },
+  {
+    "slug": "alias-anno-domini-beats",
+    "title": "Alias",
+    "artist": "Anno Domini Beats",
+    "duration_s": 154,
+    "bpm_est": 92,
+    "brightness_hz": 938,
+    "dynamics_cv": 0.71,
+    "lufs": -11.3,
+    "tags": [
+      "dark",
+      "varied",
+      "mid-tempo"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/alias-anno-domini-beats.mp3"
+  },
+  {
+    "slug": "bodega-cat-dyalla",
+    "title": "Bodega Cat",
+    "artist": "Dyalla",
+    "duration_s": 200,
+    "bpm_est": 185,
+    "brightness_hz": 1398,
+    "dynamics_cv": 0.58,
+    "lufs": -11.4,
+    "tags": [
+      "neutral",
+      "varied",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/bodega-cat-dyalla.mp3"
+  },
+  {
+    "slug": "boom-dyalla",
+    "title": "Boom",
+    "artist": "Dyalla",
+    "duration_s": 148,
+    "bpm_est": 81,
+    "brightness_hz": 842,
+    "dynamics_cv": 0.73,
+    "lufs": -11.9,
+    "tags": [
+      "dark",
+      "varied",
+      "slow"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/boom-dyalla.mp3"
+  },
+  {
+    "slug": "break-ya-neck-dyalla",
+    "title": "Break Ya Neck",
+    "artist": "Dyalla",
+    "duration_s": 116,
+    "bpm_est": 117,
+    "brightness_hz": 1282,
+    "dynamics_cv": 0.74,
+    "lufs": -14.0,
+    "tags": [
+      "neutral",
+      "varied",
+      "mid-tempo"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/break-ya-neck-dyalla.mp3"
+  },
+  {
+    "slug": "cartier-anno-domini-beats",
+    "title": "Cartier",
+    "artist": "Anno Domini Beats",
+    "duration_s": 133,
+    "bpm_est": 129,
+    "brightness_hz": 1545,
+    "dynamics_cv": 0.83,
+    "lufs": -10.3,
+    "tags": [
+      "neutral",
+      "dynamic",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/cartier-anno-domini-beats.mp3"
+  },
+  {
+    "slug": "cocktail-lounge-dyalla",
+    "title": "Cocktail Lounge",
+    "artist": "Dyalla",
+    "duration_s": 115,
+    "bpm_est": 117,
+    "brightness_hz": 657,
+    "dynamics_cv": 0.72,
+    "lufs": -13.9,
+    "tags": [
+      "dark",
+      "varied",
+      "mid-tempo"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/cocktail-lounge-dyalla.mp3"
+  },
+  {
+    "slug": "cooked-dyalla",
+    "title": "Cooked",
+    "artist": "Dyalla",
+    "duration_s": 200,
+    "bpm_est": 92,
+    "brightness_hz": 578,
+    "dynamics_cv": 0.7,
+    "lufs": -12.0,
+    "tags": [
+      "dark",
+      "varied",
+      "mid-tempo"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/cooked-dyalla.mp3"
+  },
+  {
+    "slug": "cosy-dyalla",
+    "title": "Cosy",
+    "artist": "Dyalla",
+    "duration_s": 141,
+    "bpm_est": 185,
+    "brightness_hz": 1168,
+    "dynamics_cv": 0.8,
+    "lufs": -13.5,
+    "tags": [
+      "neutral",
+      "dynamic",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/cosy-dyalla.mp3"
+  },
+  {
+    "slug": "culture-anno-domini-beats",
+    "title": "Culture",
+    "artist": "Anno Domini Beats",
+    "duration_s": 155,
+    "bpm_est": 72,
+    "brightness_hz": 960,
+    "dynamics_cv": 0.4,
+    "lufs": -11.0,
+    "tags": [
+      "dark",
+      "steady",
+      "slow"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/culture-anno-domini-beats.mp3"
+  },
+  {
+    "slug": "dismantled-toys-the-grey-room-density-time",
+    "title": "Dismantled Toys",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 198,
+    "bpm_est": 81,
+    "brightness_hz": 1820,
+    "dynamics_cv": 0.48,
+    "lufs": -10.2,
+    "tags": [
+      "bright",
+      "steady",
+      "slow"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/dismantled-toys-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "down-the-rabbit-hole-the-grey-room-density-time",
+    "title": "Down The Rabbit Hole",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 185,
+    "bpm_est": 72,
+    "brightness_hz": 532,
+    "dynamics_cv": 0.42,
+    "lufs": -10.0,
+    "tags": [
+      "dark",
+      "steady",
+      "slow"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/down-the-rabbit-hole-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "drop-of-a-hat-the-grey-room-density-time",
+    "title": "Drop Of A Hat",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 179,
+    "bpm_est": 92,
+    "brightness_hz": 1368,
+    "dynamics_cv": 0.58,
+    "lufs": -10.7,
+    "tags": [
+      "neutral",
+      "varied",
+      "mid-tempo"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/drop-of-a-hat-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "floating-on-fire-the-grey-room-density-time",
+    "title": "Floating On Fire",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 153,
+    "bpm_est": 185,
+    "brightness_hz": 1326,
+    "dynamics_cv": 0.41,
+    "lufs": -10.9,
+    "tags": [
+      "neutral",
+      "steady",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/floating-on-fire-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "funk-it-dyalla",
+    "title": "Funk It",
+    "artist": "Dyalla",
+    "duration_s": 176,
+    "bpm_est": 99,
+    "brightness_hz": 899,
+    "dynamics_cv": 0.42,
+    "lufs": -10.4,
+    "tags": [
+      "dark",
+      "steady",
+      "mid-tempo"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/funk-it-dyalla.mp3"
+  },
+  {
+    "slug": "future-anno-domini-beats",
+    "title": "Future",
+    "artist": "Anno Domini Beats",
+    "duration_s": 137,
+    "bpm_est": 81,
+    "brightness_hz": 875,
+    "dynamics_cv": 0.29,
+    "lufs": -10.2,
+    "tags": [
+      "dark",
+      "steady",
+      "slow"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/future-anno-domini-beats.mp3"
+  },
+  {
+    "slug": "gta-type-beat-dyalla",
+    "title": "GTA Type Beat",
+    "artist": "Dyalla",
+    "duration_s": 155,
+    "bpm_est": 86,
+    "brightness_hz": 2597,
+    "dynamics_cv": 0.78,
+    "lufs": -12.2,
+    "tags": [
+      "bright",
+      "dynamic",
+      "mid-tempo"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/gta-type-beat-dyalla.mp3"
+  },
+  {
+    "slug": "high-noon-the-grey-room-density-time",
+    "title": "High Noon",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 195,
+    "bpm_est": 68,
+    "brightness_hz": 696,
+    "dynamics_cv": 0.43,
+    "lufs": -9.7,
+    "tags": [
+      "dark",
+      "steady",
+      "slow"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/high-noon-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "maple-dyalla",
+    "title": "Maple",
+    "artist": "Dyalla",
+    "duration_s": 182,
+    "bpm_est": 86,
+    "brightness_hz": 1871,
+    "dynamics_cv": 1.0,
+    "lufs": -12.9,
+    "tags": [
+      "bright",
+      "dynamic",
+      "mid-tempo"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/maple-dyalla.mp3"
+  },
+  {
+    "slug": "misdirection-the-grey-room-density-time",
+    "title": "Misdirection",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 184,
+    "bpm_est": 117,
+    "brightness_hz": 1617,
+    "dynamics_cv": 0.38,
+    "lufs": -11.7,
+    "tags": [
+      "bright",
+      "steady",
+      "mid-tempo"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/misdirection-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "mission-anno-domini-beats",
+    "title": "Mission",
+    "artist": "Anno Domini Beats",
+    "duration_s": 172,
+    "bpm_est": 72,
+    "brightness_hz": 1579,
+    "dynamics_cv": 0.76,
+    "lufs": -10.0,
+    "tags": [
+      "neutral",
+      "dynamic",
+      "slow"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/mission-anno-domini-beats.mp3"
+  },
+  {
+    "slug": "moonlit-dyalla",
+    "title": "Moonlit",
+    "artist": "Dyalla",
+    "duration_s": 162,
+    "bpm_est": 92,
+    "brightness_hz": 958,
+    "dynamics_cv": 0.44,
+    "lufs": -12.8,
+    "tags": [
+      "dark",
+      "steady",
+      "mid-tempo"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/moonlit-dyalla.mp3"
+  },
+  {
+    "slug": "never-play-jeremy-blake",
+    "title": "Never Play",
+    "artist": "Jeremy Blake",
+    "duration_s": 250,
+    "bpm_est": 92,
+    "brightness_hz": 899,
+    "dynamics_cv": 0.53,
+    "lufs": -10.9,
+    "tags": [
+      "dark",
+      "varied",
+      "mid-tempo"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/never-play-jeremy-blake.mp3"
+  },
+  {
+    "slug": "no-rush-dyalla",
+    "title": "No Rush",
+    "artist": "Dyalla",
+    "duration_s": 162,
+    "bpm_est": 86,
+    "brightness_hz": 837,
+    "dynamics_cv": 0.5,
+    "lufs": -10.9,
+    "tags": [
+      "dark",
+      "steady",
+      "mid-tempo"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/no-rush-dyalla.mp3"
+  },
+  {
+    "slug": "not-my-first-rodeo-dyalla",
+    "title": "Not My First Rodeo",
+    "artist": "Dyalla",
+    "duration_s": 138,
+    "bpm_est": 92,
+    "brightness_hz": 1226,
+    "dynamics_cv": 0.61,
+    "lufs": -9.8,
+    "tags": [
+      "neutral",
+      "varied",
+      "mid-tempo"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/not-my-first-rodeo-dyalla.mp3"
+  },
+  {
+    "slug": "on-the-flip-the-grey-room-density-time",
+    "title": "On The Flip",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 183,
+    "bpm_est": 86,
+    "brightness_hz": 1079,
+    "dynamics_cv": 0.42,
+    "lufs": -10.1,
+    "tags": [
+      "neutral",
+      "steady",
+      "mid-tempo"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/on-the-flip-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "once-upon-a-time-the-grey-room-density-time",
+    "title": "Once Upon A Time",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 202,
+    "bpm_est": 144,
+    "brightness_hz": 1546,
+    "dynamics_cv": 0.39,
+    "lufs": -10.2,
+    "tags": [
+      "neutral",
+      "steady",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/once-upon-a-time-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "patience-dyalla",
+    "title": "Patience",
+    "artist": "Dyalla",
+    "duration_s": 132,
+    "bpm_est": 185,
+    "brightness_hz": 3121,
+    "dynamics_cv": 0.72,
+    "lufs": -11.2,
+    "tags": [
+      "bright",
+      "varied",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/patience-dyalla.mp3"
+  },
+  {
+    "slug": "regulate-dyalla",
+    "title": "Regulate",
+    "artist": "Dyalla",
+    "duration_s": 95,
+    "bpm_est": 185,
+    "brightness_hz": 1723,
+    "dynamics_cv": 0.64,
+    "lufs": -12.3,
+    "tags": [
+      "bright",
+      "varied",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/regulate-dyalla.mp3"
+  },
+  {
+    "slug": "rubberband-the-grey-room-density-time",
+    "title": "Rubberband",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 187,
+    "bpm_est": 92,
+    "brightness_hz": 1122,
+    "dynamics_cv": 0.38,
+    "lufs": -10.3,
+    "tags": [
+      "neutral",
+      "steady",
+      "mid-tempo"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/rubberband-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "sacrifices-anno-domini-beats",
+    "title": "Sacrifices",
+    "artist": "Anno Domini Beats",
+    "duration_s": 165,
+    "bpm_est": 161,
+    "brightness_hz": 1454,
+    "dynamics_cv": 0.6,
+    "lufs": -9.2,
+    "tags": [
+      "neutral",
+      "varied",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/sacrifices-anno-domini-beats.mp3"
+  },
+  {
+    "slug": "sanctus-patrick-jordan-patrikios",
+    "title": "Sanctus",
+    "artist": "Patrick Jordan Patrikios",
+    "duration_s": 182,
+    "bpm_est": 185,
+    "brightness_hz": 1614,
+    "dynamics_cv": 0.32,
+    "lufs": -12.5,
+    "tags": [
+      "bright",
+      "steady",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/sanctus-patrick-jordan-patrikios.mp3"
+  },
+  {
+    "slug": "spatial-entaglement-the-grey-room-density-time",
+    "title": "Spatial Entaglement",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 205,
+    "bpm_est": 68,
+    "brightness_hz": 1394,
+    "dynamics_cv": 0.52,
+    "lufs": -10.5,
+    "tags": [
+      "neutral",
+      "varied",
+      "slow"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/spatial-entaglement-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "steps-anno-domini-beats",
+    "title": "Steps",
+    "artist": "Anno Domini Beats",
+    "duration_s": 146,
+    "bpm_est": 99,
+    "brightness_hz": 1165,
+    "dynamics_cv": 0.55,
+    "lufs": -8.2,
+    "tags": [
+      "neutral",
+      "varied",
+      "mid-tempo"
+    ],
+    "good_under_voice": true,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/steps-anno-domini-beats.mp3"
+  },
+  {
+    "slug": "talk-anno-domini-beats",
+    "title": "Talk",
+    "artist": "Anno Domini Beats",
+    "duration_s": 147,
+    "bpm_est": 144,
+    "brightness_hz": 1777,
+    "dynamics_cv": 0.48,
+    "lufs": -9.3,
+    "tags": [
+      "bright",
+      "steady",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/talk-anno-domini-beats.mp3"
+  },
+  {
+    "slug": "temple-of-air-patrick-jordan-patrikios",
+    "title": "Temple Of Air",
+    "artist": "Patrick Jordan Patrikios",
+    "duration_s": 188,
+    "bpm_est": 185,
+    "brightness_hz": 1453,
+    "dynamics_cv": 0.58,
+    "lufs": -12.4,
+    "tags": [
+      "neutral",
+      "varied",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/temple-of-air-patrick-jordan-patrikios.mp3"
+  },
+  {
+    "slug": "the-last-oasis-the-grey-room-density-time",
+    "title": "The Last Oasis",
+    "artist": "The Grey Room / Density & Time",
+    "duration_s": 201,
+    "bpm_est": 185,
+    "brightness_hz": 1365,
+    "dynamics_cv": 0.5,
+    "lufs": -10.3,
+    "tags": [
+      "neutral",
+      "varied",
+      "fast"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/the-last-oasis-the-grey-room-density-time.mp3"
+  },
+  {
+    "slug": "whoop-anno-domini-beats",
+    "title": "Whoop",
+    "artist": "Anno Domini Beats",
+    "duration_s": 138,
+    "bpm_est": 108,
+    "brightness_hz": 1765,
+    "dynamics_cv": 0.94,
+    "lufs": -10.1,
+    "tags": [
+      "bright",
+      "dynamic",
+      "mid-tempo"
+    ],
+    "good_under_voice": false,
+    "source": "YouTube Audio Library (supplied by Deri, 2026-12-15)",
+    "attribution": "check the track's license line in YouTube Studio > Audio Library before publishing",
+    "file": "music-library/whoop-anno-domini-beats.mp3"
+  }
+]
