@@ -1,0 +1,36 @@
+name: Footage search
+# Searches Pixabay -> Coverr -> NASA for every shot in videos/<slug>/shots.json and builds contact sheets.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["videos/*/shots.json", "tools/footage_search.py"]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Video folder under videos/"
+        default: never-seen-the-sun
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    env:
+      # Keys come only from repo secrets. Never echo or print them.
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
+      SLUG: ${{ inputs.slug || 'never-seen-the-sun' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pillow
+      - uses: actions/cache@v4
+        with:
+          path: .cache/coverr
+          key: coverr-${{ hashFiles('videos/*/shots.json') }}
+          restore-keys: coverr-
+      - name: Search footage
+        run: python3 tools/footage_search.py "videos/${SLUG}/shots.json" out/footage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: footage-${{ env.SLUG }}
+          path: out/footage/
