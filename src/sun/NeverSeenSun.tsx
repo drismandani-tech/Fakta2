@@ -551,3 +551,15 @@ export const NeverSeenSun: React.FC<{ layout?: "portrait" | "letterbox" }> = ({ 
     </LayoutCtx.Provider>
   );
 };
+
+/** Thumbnail still: the opening Sun shot with three words that do not repeat the title. */
+export const NeverSeenSunThumb: React.FC = () => (
+  <LayoutCtx.Provider value={PORTRAIT}>
+    <AbsoluteFill style={{ background: "black" }}>
+      <Band>
+        <Clip shot="S01" trim={1} zoom={[1.08, 1.08]} len={1} />
+      </Band>
+      <Headline text="NEVER / SEEN IT" instant />
+    </AbsoluteFill>
+  </LayoutCtx.Provider>
+);
