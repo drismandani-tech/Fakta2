@@ -1,4 +1,4 @@
-# voice.md — Hidden Mechanics (English channel, US audience)
+# voice.md — OutlierGrid (English channel, US audience)
 
 Read by yt-script, yt-package, yt-viral, yt-retention and yt-plan.
 At the start of every session, copy this file to `~/.claude/youtube/voice.md` (see CLAUDE.md).
@@ -28,7 +28,7 @@ They give me two seconds before they swipe.
 ## Words and moves I do use
 
 "Wait, what?", "Here's the trick.", "Turns out...", "So next time you see...",
-closing line: "Follow for more hidden mechanics."
+closing: no channel outro or follow line. The last line flows back into the first line so the Short loops.
 
 ## What I will not claim
 
@@ -41,6 +41,6 @@ closing line: "Follow for more hidden mechanics."
 
 - Shorts, 9:16, 30–60 seconds. Animated explainer, no face on camera.
 - Structure: hook (0–2 s) → the everyday thing → the hidden mechanic → the proof (one study or
-  number) → the takeaway → follow line.
+  number) → the takeaway → loop line (flows into the hook).
 - No swearing. Family friendly.
 - Every video has its own script, visuals and angle — no reused templates.
