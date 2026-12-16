@@ -163,21 +163,22 @@ const Headline: React.FC<{ text: string; instant?: boolean }> = ({ text, instant
 /** Spoken line as a subtitle under the band, for viewers watching muted. */
 /**
  * Spoken line as a karaoke subtitle, for viewers watching muted. Words pop in as they are spoken and the
- * current word is highlighted. Word times are estimated from character counts (with extra weight for
- * "..." pauses), because the voiceover has line timings only.
+ * current word is highlighted. Word start times come from the voiceover (shots.json voiceover.word_starts,
+ * measured with faster-whisper); without them they are estimated from character counts.
  */
-const Subtitle: React.FC<{ text: string; speakFrames: number }> = ({ text, speakFrames }) => {
+const Subtitle: React.FC<{ text: string; speakFrames: number; wordStarts?: number[] }> = ({ text, speakFrames, wordStarts }) => {
   const frame = useCurrentFrame();
   const L = useL();
   const words = text.replace(/\.\.\./g, "…").split(" ");
   const weight = (w: string) => w.length + 2 + (w.endsWith("…") ? 8 : /[.,?!]$/.test(w) ? 3 : 0);
   const total = words.reduce((a, w) => a + weight(w), 0);
   let acc = 0;
-  const starts = words.map((w) => {
+  const estimated = words.map((w) => {
     const t = (acc / total) * speakFrames;
     acc += weight(w);
     return t;
   });
+  const starts = wordStarts && wordStarts.length === words.length ? wordStarts : estimated;
   return (
     <div
       style={{
@@ -206,7 +207,7 @@ const Subtitle: React.FC<{ text: string; speakFrames: number }> = ({ text, speak
             key={i}
             style={{
               display: "inline-block",
-              margin: "0 5px",
+              margin: "0 7px",
               // upcoming words wait dimmed in place (stable layout), then pop up when spoken
               opacity: interpolate(frame, [0, 3], [0, 1], clamp) * (0.32 + 0.68 * interpolate(local, [0, 2], [0, 1], clamp)),
               transform: `translateY(${(1 - pop) * 10}px) scale(${0.9 + pop * 0.1 + (active ? 0.08 : 0)})`,
@@ -582,7 +583,11 @@ export const NeverSeenSun: React.FC<{ layout?: "portrait" | "letterbox" }> = ({ 
 
       {plan.voiceover.lines.map(([start, end, text], i) => (
         <Sequence key={`sub${i}`} name={`sub${i}`} from={Math.round(Number(start) * fps)} durationInFrames={Math.round((Number(end) - Number(start)) * fps) + 6} layout="none">
-          <Subtitle text={String(text)} speakFrames={(Number(end) - Number(start)) * fps} />
+          <Subtitle
+            text={String(text)}
+            speakFrames={(Number(end) - Number(start)) * fps}
+            wordStarts={(plan.voiceover as { word_starts?: number[][] }).word_starts?.[i]?.map((t) => (t - Number(start)) * fps)}
+          />
         </Sequence>
       ))}
 
