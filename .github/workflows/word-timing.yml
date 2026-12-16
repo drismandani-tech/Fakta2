@@ -1,0 +1,33 @@
+name: Word timing
+# Word-level timestamps for a voiceover (faster-whisper), printed to the log as JSON.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/word-timing.yml"]
+  workflow_dispatch:
+    inputs:
+      file:
+        default: public/vo/never-seen-the-sun.mp3
+jobs:
+  words:
+    runs-on: ubuntu-latest
+    env:
+      VO: ${{ inputs.file || 'public/vo/never-seen-the-sun.mp3' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q faster-whisper
+      - name: Transcribe with word timestamps
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small.en", device="cpu", compute_type="int8")
+          segs, _ = m.transcribe(os.environ["VO"], word_timestamps=True, language="en")
+          out = [[round(w.start, 2), round(w.end, 2), w.word.strip()] for s in segs for w in s.words]
+          print("=====WORDS-BEGIN=====")
+          print(json.dumps(out))
+          print("=====WORDS-END=====")
+          PY
