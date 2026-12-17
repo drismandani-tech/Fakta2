@@ -52,13 +52,17 @@ jobs:
       - run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
       - name: Fetch chosen stock clips and SFX
         run: python3 tools/fetch_stock.py "$SLUG" "$VARIANT"
+      - name: Copy SFX and voiceover (videos built under src/videos/<slug>/)
+        run: |
+          d=$(dirname "$ENTRY")
+          if [ -f "$d/timing.ts" ]; then python3 tools/copy_sfx.py "$d"; fi
       - name: Stills
         if: ${{ env.MODE == 'stills' }}
         run: |
           mkdir -p out
           IFS=',' read -ra FR <<< "$FRAMES"
           for f in "${FR[@]}"; do
-            npx remotion still "$ENTRY" "$COMP" "out/still-$f.png" --frame="$f" --gl=swangle
+            npx remotion still "$ENTRY" "$COMP" "out/still-$f.jpg" --frame="$f" --gl=swangle --image-format=jpeg --jpeg-quality=88
           done
       - name: Test render (frame range, default first 6 s)
         if: ${{ env.MODE == 'test' }}

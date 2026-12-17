@@ -271,7 +271,7 @@ export const S12Walk: React.FC<{ len: number }> = ({ len }) => {
           </div>
         )}
       </div>
-      <HudLabel text="ENERGY · RANDOM WALK" at={6} x={TEXT_COL.left + TEXT_COL.width} y={560} anchor="right" size={24} />
+      <HudLabel text="ENERGY · RANDOM WALK" at={6} x={TEXT_COL.center} y={545} anchor="center" size={24} box={false} />
       <Sfx name="data-countup-long" at={4} volume={0.3} />
       <Sfx name="data-number-land" at={lockAt} volume={0.6} />
     </AbsoluteFill>
