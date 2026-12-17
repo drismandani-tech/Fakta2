@@ -4,9 +4,35 @@
  "orientation": "portrait (native vertical clips only, no cropping)",
  "note": "v2 uses stock only for scene 6 (sunrise) and scene 14 (silhouette walking into a sunrise); everything else is motion graphics.",
  "shots": [
-  {"id": "sunrise", "text": "", "visual": "Scene 6: sunrise behind a camera viewfinder overlay", "sfx": [], "space": false,
-   "queries": ["sunrise horizon", "sunrise desert", "sun rising timelapse", "sunrise sky"]},
-  {"id": "walker", "text": "", "visual": "Scene 14: silhouette of a person walking toward the rising sun (loop end)", "sfx": [], "space": false,
-   "queries": ["silhouette walking sunrise", "person walking sunset silhouette", "man walking toward sun", "walking silhouette sunrise"]}
+  {
+   "id": "sunrise",
+   "text": "",
+   "visual": "Scene 6: sunrise behind a camera viewfinder overlay",
+   "sfx": [],
+   "space": false,
+   "queries": [
+    "sunrise horizon",
+    "sunrise desert",
+    "sun rising timelapse",
+    "sunrise sky"
+   ],
+   "start": 21.6,
+   "end": 26.8
+  },
+  {
+   "id": "walker",
+   "text": "",
+   "visual": "Scene 14: silhouette of a person walking toward the rising sun (loop end)",
+   "sfx": [],
+   "space": false,
+   "queries": [
+    "silhouette walking sunrise",
+    "person walking sunset silhouette",
+    "man walking toward sun",
+    "walking silhouette sunrise"
+   ],
+   "start": 70.4,
+   "end": 73.2
+  }
  ]
 }

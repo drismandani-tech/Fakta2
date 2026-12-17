@@ -215,26 +215,24 @@ export const S11Cutaway: React.FC<{ len: number }> = ({ len }) => {
 
 /** Seeded random walk from the core to the surface inside the wedge, biased slightly outward. */
 const WALK = (() => {
+  // diffusion with a gentle outward drift; reflect off the wedge walls so it never sticks
   const pts: [number, number][] = [[0, 0]];
-  let x = 0;
-  let y = 0;
-  for (let i = 0; i < 1400; i++) {
-    const r0 = Math.hypot(x, y);
-    const base = r0 > 1 ? Math.atan2(y, x) : -Math.PI / 4;
-    let a = random(`walk${i}`) * Math.PI * 2;
-    if (random(`bias${i}`) < 0.3) a = base + (random(`b2${i}`) - 0.5) * 1.2;
-    let nx = x + Math.cos(a) * 16;
-    let ny = y + Math.sin(a) * 16;
-    // keep inside the wedge (screen: up and right of the centre) with a small margin
-    const ang = Math.atan2(ny, nx);
-    if (ang < -Math.PI / 2 + 0.06 || ang > -0.06) {
-      nx = x;
-      ny = y;
-    }
-    x = nx;
-    y = ny;
+  let r = 4;
+  let th = -Math.PI / 4;
+  for (let i = 0; i < 4000 && r < CUT.R - 6; i++) {
+    const a = random(`walk${i}`) * Math.PI * 2;
+    const step = 8;
+    let x = r * Math.cos(th) + Math.cos(a) * step;
+    let y = r * Math.sin(th) + Math.sin(a) * step;
+    const rr = Math.hypot(x, y) + 0.2; // drift outwards
+    let t = Math.atan2(y, x);
+    if (t < -Math.PI / 2 + 0.05) t = -Math.PI / 2 + 0.05 + (-Math.PI / 2 + 0.05 - t);
+    if (t > -0.05) t = -0.05 - (t + 0.05);
+    r = Math.max(4, rr);
+    th = t;
+    x = r * Math.cos(th);
+    y = r * Math.sin(th);
     pts.push([x, y]);
-    if (Math.hypot(x, y) >= CUT.R - 6) break;
   }
   return pts;
 })();
@@ -273,7 +271,7 @@ export const S12Walk: React.FC<{ len: number }> = ({ len }) => {
           </div>
         )}
       </div>
-      <HudLabel text="ENERGY · RANDOM WALK" at={6} x={TEXT_COL.left + TEXT_COL.width} y={1290} anchor="right" size={24} />
+      <HudLabel text="ENERGY · RANDOM WALK" at={6} x={TEXT_COL.left + TEXT_COL.width} y={560} anchor="right" size={24} />
       <Sfx name="data-countup-long" at={4} volume={0.3} />
       <Sfx name="data-number-land" at={lockAt} volume={0.6} />
     </AbsoluteFill>
@@ -316,21 +314,21 @@ export const S13Honest: React.FC<{ len: number }> = ({ len }) => {
       <PushIn len={len} from={1} to={1.04}>
         {/* left: SEEN */}
         <AbsoluteFill style={{ clipPath: `inset(0 ${1080 - div}px 0 0)` }}>
-          <SunBall cx={270} cy={860} r={165 * inP} id="seen" />
-          <div style={{ position: "absolute", left: 270, top: 1110, translate: "-50% 0", fontFamily: FONT.title, fontSize: 84, color: C.white, ...TEXT_OUTLINE }}>SEEN</div>
+          <SunBall cx={270} cy={800} r={165 * inP} id="seen" />
+          <div style={{ position: "absolute", left: 270, top: 1030, translate: "-50% 0", fontFamily: FONT.title, fontSize: 84, color: C.white, ...TEXT_OUTLINE }}>SEEN</div>
         </AbsoluteFill>
         {/* right: PAST */}
         <AbsoluteFill style={{ clipPath: `inset(0 0 0 ${div}px)`, background: "rgba(92,225,230,0.04)" }}>
           <GridBackground solid={false} opacity={0.05} />
-          <BackClock cx={rightCx} cy={860} r={clockR * inP} />
-          <div style={{ position: "absolute", left: Math.min(rightCx, 700), top: 1110, translate: "-50% 0", fontFamily: FONT.title, fontSize: 84, color: C.orange, ...TEXT_OUTLINE }}>PAST</div>
+          <BackClock cx={rightCx} cy={800} r={clockR * inP} />
+          <div style={{ position: "absolute", left: Math.min(rightCx, 700), top: 1030, translate: "-50% 0", fontFamily: FONT.title, fontSize: 84, color: C.orange, ...TEXT_OUTLINE }}>PAST</div>
         </AbsoluteFill>
         <div style={{ position: "absolute", left: div - 2, top: 0, width: 4, height: 1920, background: C.cyan, boxShadow: `0 0 18px ${C.cyan}` }} />
         <div
           style={{
             position: "absolute",
             left: 540 - 62,
-            top: 860 - 62,
+            top: 800 - 62,
             width: 124,
             height: 124,
             borderRadius: 62,
