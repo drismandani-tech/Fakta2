@@ -1,0 +1,927 @@
+{
+ "source": "placeholder",
+ "audio": null,
+ "durationMs": 75224,
+ "words": [
+  {
+   "text": "You",
+   "startMs": 300,
+   "endMs": 546
+  },
+  {
+   "text": "have",
+   "startMs": 566,
+   "endMs": 864
+  },
+  {
+   "text": "never",
+   "startMs": 884,
+   "endMs": 1234
+  },
+  {
+   "text": "seen",
+   "startMs": 1254,
+   "endMs": 1552
+  },
+  {
+   "text": "the",
+   "startMs": 1572,
+   "endMs": 1818
+  },
+  {
+   "text": "Sun.",
+   "startMs": 1838,
+   "endMs": 2084
+  },
+  {
+   "text": "Not",
+   "startMs": 2754,
+   "endMs": 3000
+  },
+  {
+   "text": "once.",
+   "startMs": 3020,
+   "endMs": 3318
+  },
+  {
+   "text": "Sunlight",
+   "startMs": 3638,
+   "endMs": 4144
+  },
+  {
+   "text": "is",
+   "startMs": 4164,
+   "endMs": 4358
+  },
+  {
+   "text": "fast.",
+   "startMs": 4378,
+   "endMs": 4676
+  },
+  {
+   "text": "Six",
+   "startMs": 4996,
+   "endMs": 5242
+  },
+  {
+   "text": "hundred",
+   "startMs": 5262,
+   "endMs": 5716
+  },
+  {
+   "text": "seventy",
+   "startMs": 5736,
+   "endMs": 6190
+  },
+  {
+   "text": "million",
+   "startMs": 6210,
+   "endMs": 6664
+  },
+  {
+   "text": "miles",
+   "startMs": 6684,
+   "endMs": 7034
+  },
+  {
+   "text": "per",
+   "startMs": 7054,
+   "endMs": 7300
+  },
+  {
+   "text": "hour.",
+   "startMs": 7320,
+   "endMs": 7618
+  },
+  {
+   "text": "But",
+   "startMs": 7938,
+   "endMs": 8184
+  },
+  {
+   "text": "the",
+   "startMs": 8204,
+   "endMs": 8450
+  },
+  {
+   "text": "Sun",
+   "startMs": 8470,
+   "endMs": 8716
+  },
+  {
+   "text": "is",
+   "startMs": 8736,
+   "endMs": 8930
+  },
+  {
+   "text": "ninety-three",
+   "startMs": 8950,
+   "endMs": 9612
+  },
+  {
+   "text": "million",
+   "startMs": 9632,
+   "endMs": 10086
+  },
+  {
+   "text": "miles",
+   "startMs": 10106,
+   "endMs": 10456
+  },
+  {
+   "text": "away...",
+   "startMs": 10476,
+   "endMs": 10774
+  },
+  {
+   "text": "so",
+   "startMs": 11244,
+   "endMs": 11438
+  },
+  {
+   "text": "it",
+   "startMs": 11458,
+   "endMs": 11652
+  },
+  {
+   "text": "still",
+   "startMs": 11672,
+   "endMs": 12022
+  },
+  {
+   "text": "takes",
+   "startMs": 12042,
+   "endMs": 12392
+  },
+  {
+   "text": "about",
+   "startMs": 12412,
+   "endMs": 12762
+  },
+  {
+   "text": "eight",
+   "startMs": 12782,
+   "endMs": 13132
+  },
+  {
+   "text": "minutes",
+   "startMs": 13152,
+   "endMs": 13606
+  },
+  {
+   "text": "to",
+   "startMs": 13626,
+   "endMs": 13820
+  },
+  {
+   "text": "get",
+   "startMs": 13840,
+   "endMs": 14086
+  },
+  {
+   "text": "here.",
+   "startMs": 14106,
+   "endMs": 14404
+  },
+  {
+   "text": "Driving",
+   "startMs": 14724,
+   "endMs": 15178
+  },
+  {
+   "text": "there",
+   "startMs": 15198,
+   "endMs": 15548
+  },
+  {
+   "text": "at",
+   "startMs": 15568,
+   "endMs": 15762
+  },
+  {
+   "text": "seventy",
+   "startMs": 15782,
+   "endMs": 16236
+  },
+  {
+   "text": "miles",
+   "startMs": 16256,
+   "endMs": 16606
+  },
+  {
+   "text": "per",
+   "startMs": 16626,
+   "endMs": 16872
+  },
+  {
+   "text": "hour?",
+   "startMs": 16892,
+   "endMs": 17190
+  },
+  {
+   "text": "About",
+   "startMs": 17510,
+   "endMs": 17860
+  },
+  {
+   "text": "a",
+   "startMs": 17880,
+   "endMs": 18022
+  },
+  {
+   "text": "hundred",
+   "startMs": 18042,
+   "endMs": 18496
+  },
+  {
+   "text": "fifty",
+   "startMs": 18516,
+   "endMs": 18866
+  },
+  {
+   "text": "years.",
+   "startMs": 18886,
+   "endMs": 19236
+  },
+  {
+   "text": "Bring",
+   "startMs": 19906,
+   "endMs": 20256
+  },
+  {
+   "text": "snacks.",
+   "startMs": 20276,
+   "endMs": 20678
+  },
+  {
+   "text": "So",
+   "startMs": 20998,
+   "endMs": 21192
+  },
+  {
+   "text": "every",
+   "startMs": 21212,
+   "endMs": 21562
+  },
+  {
+   "text": "sunrise",
+   "startMs": 21582,
+   "endMs": 22036
+  },
+  {
+   "text": "you've",
+   "startMs": 22056,
+   "endMs": 22406
+  },
+  {
+   "text": "ever",
+   "startMs": 22426,
+   "endMs": 22724
+  },
+  {
+   "text": "watched...",
+   "startMs": 22744,
+   "endMs": 23198
+  },
+  {
+   "text": "was",
+   "startMs": 23668,
+   "endMs": 23914
+  },
+  {
+   "text": "already",
+   "startMs": 23934,
+   "endMs": 24388
+  },
+  {
+   "text": "eight",
+   "startMs": 24408,
+   "endMs": 24758
+  },
+  {
+   "text": "minutes",
+   "startMs": 24778,
+   "endMs": 25232
+  },
+  {
+   "text": "old.",
+   "startMs": 25252,
+   "endMs": 25498
+  },
+  {
+   "text": "And",
+   "startMs": 25818,
+   "endMs": 26064
+  },
+  {
+   "text": "it",
+   "startMs": 26084,
+   "endMs": 26278
+  },
+  {
+   "text": "gets",
+   "startMs": 26298,
+   "endMs": 26596
+  },
+  {
+   "text": "weirder.",
+   "startMs": 26616,
+   "endMs": 27070
+  },
+  {
+   "text": "When",
+   "startMs": 27390,
+   "endMs": 27688
+  },
+  {
+   "text": "a",
+   "startMs": 27708,
+   "endMs": 27850
+  },
+  {
+   "text": "sunset",
+   "startMs": 27870,
+   "endMs": 28272
+  },
+  {
+   "text": "looks",
+   "startMs": 28292,
+   "endMs": 28642
+  },
+  {
+   "text": "like",
+   "startMs": 28662,
+   "endMs": 28960
+  },
+  {
+   "text": "it's",
+   "startMs": 28980,
+   "endMs": 29226
+  },
+  {
+   "text": "just",
+   "startMs": 29246,
+   "endMs": 29544
+  },
+  {
+   "text": "touching",
+   "startMs": 29564,
+   "endMs": 30070
+  },
+  {
+   "text": "the",
+   "startMs": 30090,
+   "endMs": 30336
+  },
+  {
+   "text": "horizon...",
+   "startMs": 30356,
+   "endMs": 30810
+  },
+  {
+   "text": "the",
+   "startMs": 31630,
+   "endMs": 31876
+  },
+  {
+   "text": "real",
+   "startMs": 31896,
+   "endMs": 32194
+  },
+  {
+   "text": "Sun",
+   "startMs": 32214,
+   "endMs": 32460
+  },
+  {
+   "text": "is",
+   "startMs": 32480,
+   "endMs": 32674
+  },
+  {
+   "text": "already",
+   "startMs": 32694,
+   "endMs": 33148
+  },
+  {
+   "text": "below",
+   "startMs": 33168,
+   "endMs": 33518
+  },
+  {
+   "text": "it.",
+   "startMs": 33538,
+   "endMs": 33732
+  },
+  {
+   "text": "The",
+   "startMs": 34402,
+   "endMs": 34648
+  },
+  {
+   "text": "air",
+   "startMs": 34668,
+   "endMs": 34914
+  },
+  {
+   "text": "bends",
+   "startMs": 34934,
+   "endMs": 35284
+  },
+  {
+   "text": "the",
+   "startMs": 35304,
+   "endMs": 35550
+  },
+  {
+   "text": "light,",
+   "startMs": 35570,
+   "endMs": 35920
+  },
+  {
+   "text": "so",
+   "startMs": 36090,
+   "endMs": 36284
+  },
+  {
+   "text": "you're",
+   "startMs": 36304,
+   "endMs": 36654
+  },
+  {
+   "text": "seeing",
+   "startMs": 36674,
+   "endMs": 37076
+  },
+  {
+   "text": "a",
+   "startMs": 37096,
+   "endMs": 37238
+  },
+  {
+   "text": "ghost.",
+   "startMs": 37258,
+   "endMs": 37608
+  },
+  {
+   "text": "And",
+   "startMs": 37928,
+   "endMs": 38174
+  },
+  {
+   "text": "if",
+   "startMs": 38194,
+   "endMs": 38388
+  },
+  {
+   "text": "the",
+   "startMs": 38408,
+   "endMs": 38654
+  },
+  {
+   "text": "Sun",
+   "startMs": 38674,
+   "endMs": 38920
+  },
+  {
+   "text": "vanished",
+   "startMs": 38940,
+   "endMs": 39446
+  },
+  {
+   "text": "right",
+   "startMs": 39466,
+   "endMs": 39816
+  },
+  {
+   "text": "now?",
+   "startMs": 39836,
+   "endMs": 40082
+  },
+  {
+   "text": "You'd",
+   "startMs": 40752,
+   "endMs": 41050
+  },
+  {
+   "text": "still",
+   "startMs": 41070,
+   "endMs": 41420
+  },
+  {
+   "text": "see",
+   "startMs": 41440,
+   "endMs": 41686
+  },
+  {
+   "text": "it",
+   "startMs": 41706,
+   "endMs": 41900
+  },
+  {
+   "text": "shining",
+   "startMs": 41920,
+   "endMs": 42374
+  },
+  {
+   "text": "for",
+   "startMs": 42394,
+   "endMs": 42640
+  },
+  {
+   "text": "eight",
+   "startMs": 42660,
+   "endMs": 43010
+  },
+  {
+   "text": "minutes.",
+   "startMs": 43030,
+   "endMs": 43484
+  },
+  {
+   "text": "And",
+   "startMs": 44154,
+   "endMs": 44400
+  },
+  {
+   "text": "Earth",
+   "startMs": 44420,
+   "endMs": 44770
+  },
+  {
+   "text": "would",
+   "startMs": 44790,
+   "endMs": 45140
+  },
+  {
+   "text": "keep",
+   "startMs": 45160,
+   "endMs": 45458
+  },
+  {
+   "text": "circling...",
+   "startMs": 45478,
+   "endMs": 45984
+  },
+  {
+   "text": "nothing.",
+   "startMs": 46454,
+   "endMs": 46908
+  },
+  {
+   "text": "Because",
+   "startMs": 47228,
+   "endMs": 47682
+  },
+  {
+   "text": "even",
+   "startMs": 47702,
+   "endMs": 48000
+  },
+  {
+   "text": "gravity",
+   "startMs": 48020,
+   "endMs": 48474
+  },
+  {
+   "text": "has",
+   "startMs": 48494,
+   "endMs": 48740
+  },
+  {
+   "text": "a",
+   "startMs": 48760,
+   "endMs": 48902
+  },
+  {
+   "text": "speed",
+   "startMs": 48922,
+   "endMs": 49272
+  },
+  {
+   "text": "limit.",
+   "startMs": 49292,
+   "endMs": 49642
+  },
+  {
+   "text": "The",
+   "startMs": 49962,
+   "endMs": 50208
+  },
+  {
+   "text": "Moon",
+   "startMs": 50228,
+   "endMs": 50526
+  },
+  {
+   "text": "you",
+   "startMs": 50546,
+   "endMs": 50792
+  },
+  {
+   "text": "see",
+   "startMs": 50812,
+   "endMs": 51058
+  },
+  {
+   "text": "is",
+   "startMs": 51078,
+   "endMs": 51272
+  },
+  {
+   "text": "one",
+   "startMs": 51292,
+   "endMs": 51538
+  },
+  {
+   "text": "second",
+   "startMs": 51558,
+   "endMs": 51960
+  },
+  {
+   "text": "old.",
+   "startMs": 51980,
+   "endMs": 52226
+  },
+  {
+   "text": "The",
+   "startMs": 52546,
+   "endMs": 52792
+  },
+  {
+   "text": "Sun,",
+   "startMs": 52812,
+   "endMs": 53058
+  },
+  {
+   "text": "eight",
+   "startMs": 53228,
+   "endMs": 53578
+  },
+  {
+   "text": "minutes.",
+   "startMs": 53598,
+   "endMs": 54052
+  },
+  {
+   "text": "The",
+   "startMs": 54372,
+   "endMs": 54618
+  },
+  {
+   "text": "nearest",
+   "startMs": 54638,
+   "endMs": 55092
+  },
+  {
+   "text": "star?",
+   "startMs": 55112,
+   "endMs": 55410
+  },
+  {
+   "text": "Over",
+   "startMs": 56080,
+   "endMs": 56378
+  },
+  {
+   "text": "four",
+   "startMs": 56398,
+   "endMs": 56696
+  },
+  {
+   "text": "years.",
+   "startMs": 56716,
+   "endMs": 57066
+  },
+  {
+   "text": "And",
+   "startMs": 57386,
+   "endMs": 57632
+  },
+  {
+   "text": "that",
+   "startMs": 57652,
+   "endMs": 57950
+  },
+  {
+   "text": "sunlight's",
+   "startMs": 57970,
+   "endMs": 58528
+  },
+  {
+   "text": "energy",
+   "startMs": 58548,
+   "endMs": 58950
+  },
+  {
+   "text": "didn't",
+   "startMs": 58970,
+   "endMs": 59320
+  },
+  {
+   "text": "even",
+   "startMs": 59340,
+   "endMs": 59638
+  },
+  {
+   "text": "start",
+   "startMs": 59658,
+   "endMs": 60008
+  },
+  {
+   "text": "at",
+   "startMs": 60028,
+   "endMs": 60222
+  },
+  {
+   "text": "the",
+   "startMs": 60242,
+   "endMs": 60488
+  },
+  {
+   "text": "surface.",
+   "startMs": 60508,
+   "endMs": 60962
+  },
+  {
+   "text": "It",
+   "startMs": 61282,
+   "endMs": 61476
+  },
+  {
+   "text": "spent",
+   "startMs": 61496,
+   "endMs": 61846
+  },
+  {
+   "text": "tens",
+   "startMs": 61866,
+   "endMs": 62164
+  },
+  {
+   "text": "of",
+   "startMs": 62184,
+   "endMs": 62378
+  },
+  {
+   "text": "thousands",
+   "startMs": 62398,
+   "endMs": 62956
+  },
+  {
+   "text": "of",
+   "startMs": 62976,
+   "endMs": 63170
+  },
+  {
+   "text": "years",
+   "startMs": 63190,
+   "endMs": 63540
+  },
+  {
+   "text": "bouncing",
+   "startMs": 63560,
+   "endMs": 64066
+  },
+  {
+   "text": "its",
+   "startMs": 64086,
+   "endMs": 64332
+  },
+  {
+   "text": "way",
+   "startMs": 64352,
+   "endMs": 64598
+  },
+  {
+   "text": "out",
+   "startMs": 64618,
+   "endMs": 64864
+  },
+  {
+   "text": "of",
+   "startMs": 64884,
+   "endMs": 65078
+  },
+  {
+   "text": "the",
+   "startMs": 65098,
+   "endMs": 65344
+  },
+  {
+   "text": "Sun's",
+   "startMs": 65364,
+   "endMs": 65662
+  },
+  {
+   "text": "core.",
+   "startMs": 65682,
+   "endMs": 65980
+  },
+  {
+   "text": "So",
+   "startMs": 66300,
+   "endMs": 66494
+  },
+  {
+   "text": "be",
+   "startMs": 66514,
+   "endMs": 66708
+  },
+  {
+   "text": "honest.",
+   "startMs": 66728,
+   "endMs": 67130
+  },
+  {
+   "text": "Have",
+   "startMs": 67800,
+   "endMs": 68098
+  },
+  {
+   "text": "you",
+   "startMs": 68118,
+   "endMs": 68364
+  },
+  {
+   "text": "ever",
+   "startMs": 68384,
+   "endMs": 68682
+  },
+  {
+   "text": "seen",
+   "startMs": 68702,
+   "endMs": 69000
+  },
+  {
+   "text": "the",
+   "startMs": 69020,
+   "endMs": 69266
+  },
+  {
+   "text": "Sun...",
+   "startMs": 69286,
+   "endMs": 69532
+  },
+  {
+   "text": "or",
+   "startMs": 70502,
+   "endMs": 70696
+  },
+  {
+   "text": "just",
+   "startMs": 70716,
+   "endMs": 71014
+  },
+  {
+   "text": "its",
+   "startMs": 71034,
+   "endMs": 71280
+  },
+  {
+   "text": "past?",
+   "startMs": 71300,
+   "endMs": 71598
+  },
+  {
+   "text": "Because",
+   "startMs": 71918,
+   "endMs": 72372
+  },
+  {
+   "text": "no",
+   "startMs": 72392,
+   "endMs": 72586
+  },
+  {
+   "text": "matter",
+   "startMs": 72606,
+   "endMs": 73008
+  },
+  {
+   "text": "how",
+   "startMs": 73028,
+   "endMs": 73274
+  },
+  {
+   "text": "many",
+   "startMs": 73294,
+   "endMs": 73592
+  },
+  {
+   "text": "sunrises",
+   "startMs": 73612,
+   "endMs": 74118
+  },
+  {
+   "text": "you",
+   "startMs": 74138,
+   "endMs": 74384
+  },
+  {
+   "text": "watch...",
+   "startMs": 74404,
+   "endMs": 74754
+  }
+ ]
+}

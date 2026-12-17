@@ -5,6 +5,8 @@ Animated explainer Shorts built with Remotion (`src/index.tsx` 2D, `src/index3d.
 
 ## At the start of every session
 
+Selalu baca dan ikuti OUTLIERGRID_STYLE.md untuk setiap video.
+
 1. Copy the voice profile so the YouTube skills can read it:
    ```bash
    mkdir -p ~/.claude/youtube && cp .claude/youtube/voice.md ~/.claude/youtube/voice.md
