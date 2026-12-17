@@ -132,7 +132,7 @@ const ApproxMetric: React.FC<{ at: number; text: string }> = ({ at, text }) => {
 };
 
 /** Diagram geometry shared by scenes 4 and 5 (the second is a continuation of the first). */
-export const DIAG = { sun: { cx: 235, cy: 700, r: 110 }, earth: { x: 830, y: 1185, r: 22 } };
+export const DIAG = { sun: { cx: 235, cy: 660, r: 110 }, earth: { x: 830, y: 1120, r: 22 } };
 const lineStart = () => {
   const { sun, earth } = DIAG;
   const a = Math.atan2(earth.y - sun.cy, earth.x - sun.cx);
@@ -150,7 +150,7 @@ export const DistanceDiagram: React.FC<{ drawAt?: number; children?: React.React
         {children}
       </svg>
       <HudLabel text="SUN" at={drawAt} x={DIAG.sun.cx} y={DIAG.sun.cy + DIAG.sun.r + 70} anchor="center" size={26} color={C.gray} box={false} />
-      <HudLabel text="EARTH" at={drawAt + 10} x={DIAG.earth.x - 40} y={DIAG.earth.y + 60} anchor="center" size={26} color={C.gray} box={false} />
+      <HudLabel text="EARTH" at={drawAt + 10} x={DIAG.earth.x - 44} y={DIAG.earth.y + 8} anchor="right" size={26} color={C.gray} box={false} />
     </>
   );
 };

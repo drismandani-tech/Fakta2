@@ -53,7 +53,7 @@ export const S09Vanish: React.FC<{ len: number }> = ({ len }) => {
       <div style={{ position: "absolute", left: TEXT_COL.left, width: TEXT_COL.width, top: 330, display: "flex", flexDirection: "column", alignItems: "center", opacity: frame >= v + 8 ? 1 : 0 }}>
         <Timer toSeconds={500} start={v + 8} end={T} size={110} color={frame >= T ? C.cyan : C.white} />
       </div>
-      <HudLabel text="GRAVITY TRAVELS AT LIGHT SPEED" at={T - 6} x={TEXT_COL.center} y={1235} anchor="center" size={26} />
+      <HudLabel text="GRAVITY TRAVELS AT LIGHT SPEED" at={T - 6} x={TEXT_COL.center} y={480} anchor="center" size={26} />
       <Sfx name="digital-power-down" at={v} volume={0.5} />
       <Sfx name="time-clock-fast" at={v + 10} volume={0.25} />
       <Sfx name="whoosh-fast-medium" at={T} volume={0.5} />
@@ -146,7 +146,7 @@ export const S10Ages: React.FC<{ len: number }> = ({ len }) => {
 export const CUT = { cx: 540, cy: 880, R: 330 };
 const wedge = (r: number) => `M ${CUT.cx} ${CUT.cy} L ${CUT.cx} ${CUT.cy - r} A ${r} ${r} 0 0 1 ${CUT.cx + r} ${CUT.cy} Z`;
 
-const Cutaway: React.FC<{ open: number; labelsAt?: number; t?: number }> = ({ open, labelsAt = 0, t }) => {
+const Cutaway: React.FC<{ open: number; labelsAt?: number; t?: number; labels?: boolean }> = ({ open, labelsAt = 0, t, labels = true }) => {
   const { cx, cy, R } = CUT;
   const layers = [
     { r: R, fill: "#B83A0A", name: "CONVECTIVE ZONE", lr: 0.85 },
@@ -176,7 +176,7 @@ const Cutaway: React.FC<{ open: number; labelsAt?: number; t?: number }> = ({ op
         </g>
         <path d={wedge(R)} fill="none" stroke={C.white} strokeOpacity={0.7 * open} strokeWidth={2} />
       </svg>
-      {layers.map((l, i) => {
+      {labels && layers.map((l, i) => {
         const a = -Math.PI / 4;
         const px = cx + Math.cos(a) * R * l.lr;
         const py = cy + Math.sin(a) * R * l.lr;
@@ -222,7 +222,7 @@ const WALK = (() => {
     const r0 = Math.hypot(x, y);
     const base = r0 > 1 ? Math.atan2(y, x) : -Math.PI / 4;
     let a = random(`walk${i}`) * Math.PI * 2;
-    if (random(`bias${i}`) < 0.18) a = base + (random(`b2${i}`) - 0.5) * 1.2;
+    if (random(`bias${i}`) < 0.3) a = base + (random(`b2${i}`) - 0.5) * 1.2;
     let nx = x + Math.cos(a) * 16;
     let ny = y + Math.sin(a) * 16;
     // keep inside the wedge (screen: up and right of the centre) with a small margin
@@ -255,7 +255,7 @@ export const S12Walk: React.FC<{ len: number }> = ({ len }) => {
   return (
     <AbsoluteFill>
       <PushIn len={len} from={1.04} to={1.08}>
-        <Cutaway open={1} labelsAt={-99} t={scene("cutaway").dur} />
+        <Cutaway open={1} labels={false} t={scene("cutaway").dur} />
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
           <path d={d} fill="none" stroke={C.cyan} strokeWidth={2.5} strokeOpacity={0.9} strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 4px ${C.cyan})` }} />
           <circle cx={CUT.cx + head[0]} cy={CUT.cy + head[1]} r={9} fill="#E8FDFF" />

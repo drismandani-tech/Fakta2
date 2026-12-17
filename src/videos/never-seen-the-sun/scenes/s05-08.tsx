@@ -87,7 +87,7 @@ export const S06Sunrise: React.FC<{ len: number }> = ({ len }) => {
 /** 7. Grid wipe: a wave front bends the grid as it sweeps down the frame; riser underneath. */
 export const S07Weirder: React.FC<{ len: number }> = ({ len }) => {
   const frame = useCurrentFrame();
-  const front = interpolate(frame, [0, len], [-300, 2300], { ...clamp, easing: EASE });
+  const front = interpolate(frame, [0, len], [-300, 2300], clamp);
   const step = 60;
   const env = (d: number) => Math.exp(-(d * d) / (2 * 180 * 180));
   const hLines: string[] = [];
