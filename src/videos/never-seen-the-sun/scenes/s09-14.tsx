@@ -286,7 +286,7 @@ export const S14Outro: React.FC<{ len: number }> = ({ len }) => {
   return (
     <AbsoluteFill>
       {/* walker sits low in the source frame: scale from the bottom edge so he stays above the 65 % line */}
-      <StockClip src={f.src} exists={f.exists} trimSeconds={f.trim} tint="warm" zoom={[1.32, 1.4]} origin="25% 100%" len={len} />
+      <StockClip src={f.src} exists={f.exists} trimSeconds={f.trim} tint="warm" zoom={[1.28, 1.36]} origin="47% 100%" len={len} />
       <AbsoluteFill style={{ opacity: toGrid }}>
         <GridBackground reveal={gridOut} />
       </AbsoluteFill>
