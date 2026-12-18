@@ -21,6 +21,13 @@ Nama channel adalah OutlierGrid, jadi grid dijadikan ciri khas yang tidak dimili
   - Angka dan label HUD: `JetBrains Mono`.
 - **Watermark**: `@OutlierGrid` kecil, opasitas 40%, di kiri atas (bukan di tengah bawah).
 
+## 1b. Ukuran minimum (pada lebar 1080 px)
+
+- Label HUD (tag monospace, keterangan kecil): minimal **28 px**.
+- Angka dan label di dalam diagram (jarak, nama objek, satuan): minimal **36 px**.
+- Ikon (mobil, kantong, planet kecil, simbol): minimal **64 px** (sisi terpanjang).
+- Teks angka dan label diagram selalu **horizontal**, tidak pernah miring mengikuti garis.
+
 ## 2. Komposisi dan safe zone Shorts (1080×1920)
 
 - Area bawah ±25% tertutup judul dan tombol YouTube. Jangan taruh teks penting di sana.
@@ -34,6 +41,7 @@ Nama channel adalah OutlierGrid, jadi grid dijadikan ciri khas yang tidak dimili
 - Tampilkan 2–4 kata per potongan, rata tengah, dengan stroke/shadow tipis supaya terbaca di atas visual apa pun.
 - Kata yang sedang diucapkan: putih penuh dengan sedikit scale pop (1.0 → 1.08, spring). Kata kunci (angka, kata emosional): oranye atau cyan.
 - JANGAN tampilkan kata berikutnya dalam keadaan pudar (gaya lama). Satu potongan muncul, lalu diganti potongan berikutnya.
+- Caption SELALU di y = 62–70% tinggi layar, di semua adegan, tanpa pengecualian. Kalau sebuah diagram bertabrakan dengan caption, yang digeser adalah diagramnya (ke atas), bukan caption-nya.
 
 ## 4. Gerak dan ritme
 
@@ -42,6 +50,9 @@ Nama channel adalah OutlierGrid, jadi grid dijadikan ciri khas yang tidak dimili
 - Kamera virtual: push-in pelan terus-menerus (scale 1.00 → 1.06 per adegan) supaya tidak terasa statis.
 - Angka besar selalu dianimasikan sebagai counter (`JetBrains Mono`, tabular numbers), dengan satuan muncul setelah angka selesai.
 - Transisi: whip/zoom, match cut (bentuk yang sama di adegan berikutnya), atau grid wipe (grid "menyapu" layar). Jangan memakai crossfade biasa sebagai default.
+- Adegan diagram (peta jarak, orbit, penampang) juga wajib bergerak: tambahkan gerak kamera (zoom ke subjek lalu pull-back, pan, atau rotasi pelan). Tidak ada adegan yang terlihat diam lebih dari 3 detik.
+- Diagram utama dibuat besar dan ditaruh di tengah layar (area x 8–82%, y 18–62%), bukan kecil di pojok.
+- Counter langsung bergerak dari 0 ke angka tujuan saat adegan dimulai. Jangan tertahan di "~0" atau menunggu kata tertentu. Jangan menampilkan persentase/progress yang tidak berubah.
 
 ## 5. Proporsi visual original vs stok
 

@@ -16,7 +16,9 @@ missing = sorted(n for n in names if n not in kit)
 for n in sorted(names - set(missing)):
     shutil.copy(kit[n], f"public/sfx/{n}.wav")
 print(f"copied {len(names) - len(missing)} sfx; missing: {missing or 'none'}")
-vo = os.path.join(root, "voiceover.mp3")
+vo = os.path.join(root, "voiceover.edit.mp3")
+if not os.path.exists(vo):
+    vo = os.path.join(root, "voiceover.mp3")
 if os.path.exists(vo):
     os.makedirs("public/vo", exist_ok=True)
     shutil.copy(vo, f"public/vo/{os.path.basename(root.rstrip('/'))}-v2.mp3")

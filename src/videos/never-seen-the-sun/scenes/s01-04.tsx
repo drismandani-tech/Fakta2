@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, TEXT_COL, clamp, EASE } from "../../../brand/tokens";
 import { KineticTitle } from "../../../components/KineticTitle";
 import { NumberCounter, Timer } from "../../../components/NumberCounter";
@@ -68,7 +68,7 @@ export const S02NotOnce: React.FC<{ len: number }> = () => {
         />
       </Glitch>
       <HudLabel text="T−08:20" at={stampAt} x={TEXT_COL.center} y={705} anchor="center" size={52} />
-      <HudLabel text="● FROZEN FRAME" at={stampAt + 4} x={TEXT_COL.left} y={1420} size={26} color={C.gray} box={false} />
+      <HudLabel text="● FROZEN FRAME" at={stampAt + 4} x={TEXT_COL.left} y={1420} size={28} color={C.gray} box={false} />
       <Sfx name="digital-glitch-clear" at={0} volume={0.45} />
       <Sfx name="data-tick" at={stampAt} volume={0.6} />
     </AbsoluteFill>
@@ -128,65 +128,81 @@ export const S03Fast: React.FC<{ len: number }> = ({ len }) => {
 const ApproxMetric: React.FC<{ at: number; text: string }> = ({ at, text }) => {
   const frame = useCurrentFrame();
   const o = interpolate(frame, [at, at + 8], [0, 1], clamp);
-  return <div style={{ marginTop: 18, fontFamily: FONT.mono, fontWeight: 500, fontSize: 30, color: C.gray, opacity: o, letterSpacing: 1 }}>{text}</div>;
+  return <div style={{ marginTop: 18, fontFamily: FONT.mono, fontWeight: 500, fontSize: 36, color: C.gray, opacity: o, letterSpacing: 1 }}>{text}</div>;
 };
 
-/** Diagram geometry shared by scenes 4 and 5 (the second is a continuation of the first). */
-export const DIAG = { sun: { cx: 235, cy: 660, r: 110 }, earth: { x: 830, y: 1120, r: 22 } };
+/**
+ * Diagram geometry shared by scenes 4 and 5 (the second continues the first). About 1.5x the first cut and
+ * centred on the frame: the line's midpoint sits at x = 540, y ≈ 930.
+ */
+export const DIAG = { sun: { cx: 255, cy: 680, r: 150 }, earth: { x: 825, y: 1180, r: 34 } };
 const lineStart = () => {
   const { sun, earth } = DIAG;
   const a = Math.atan2(earth.y - sun.cy, earth.x - sun.cx);
-  return { x1: sun.cx + Math.cos(a) * (sun.r + 18), y1: sun.cy + Math.sin(a) * (sun.r + 18), x2: earth.x - Math.cos(a) * (earth.r + 14), y2: earth.y - Math.sin(a) * (earth.r + 14), a };
+  return { x1: sun.cx + Math.cos(a) * (sun.r + 22), y1: sun.cy + Math.sin(a) * (sun.r + 22), x2: earth.x - Math.cos(a) * (earth.r + 18), y2: earth.y - Math.sin(a) * (earth.r + 18), a };
+};
+export const diagLine = lineStart;
+/** Point on the Sun→Earth line at fraction t (0 = Sun side, 1 = Earth side). */
+export const onLine = (t: number) => {
+  const L = lineStart();
+  return { x: L.x1 + (L.x2 - L.x1) * t, y: L.y1 + (L.y2 - L.y1) * t };
 };
 
 export const DistanceDiagram: React.FC<{ drawAt?: number; children?: React.ReactNode }> = ({ drawAt = 0, children }) => {
   const L = lineStart();
+  const mid = onLine(0.5);
   return (
     <>
       <SunBall {...DIAG.sun} id="diag" glow={0.8} />
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-        <MeasureLine {...L} at={drawAt} drawFrames={16} ticks={12} label="93,000,000 MI" sublabel="(150,000,000 KM)" labelOffset={-58} />
+        <MeasureLine {...L} at={drawAt} drawFrames={16} ticks={12} label="93,000,000 MI" sublabel="(150,000,000 KM)" labelAt={{ x: mid.x - 40, y: mid.y + 40, anchor: "end" }} labelSize={44} />
         <EarthDot x={DIAG.earth.x} y={DIAG.earth.y} r={DIAG.earth.r} />
         {children}
       </svg>
-      <HudLabel text="SUN" at={drawAt} x={DIAG.sun.cx} y={DIAG.sun.cy + DIAG.sun.r + 70} anchor="center" size={26} color={C.gray} box={false} />
-      <HudLabel text="EARTH" at={drawAt + 10} x={DIAG.earth.x - 44} y={DIAG.earth.y + 8} anchor="right" size={26} color={C.gray} box={false} />
+      <HudLabel text="SUN" at={drawAt} x={DIAG.sun.cx} y={DIAG.sun.cy + DIAG.sun.r + 60} anchor="center" size={36} color={C.gray} box={false} />
+      <HudLabel text="EARTH" at={drawAt + 10} x={DIAG.earth.x - DIAG.earth.r - 24} y={DIAG.earth.y + 6} anchor="right" size={36} color={C.gray} box={false} />
     </>
   );
 };
-export const diagLine = lineStart;
 
-/** 4. Zoom out from the Sun to the Sun–Earth diagram; a light dot travels the line while a timer runs 0:00 → 8:20. */
+/**
+ * 4. Zoom out from the Sun to the diagram; a light dot travels the line while a timer runs 0:00 → 8:20.
+ * The camera keeps drifting (slow pan + push) so no frame holds still for more than a moment.
+ */
 export const S04Distance: React.FC<{ len: number }> = ({ len }) => {
   const frame = useCurrentFrame();
-  const z = interpolate(frame, [0, 22], [2.6, 1], { ...clamp, easing: EASE });
+  const z = interpolate(frame, [0, 22], [2.4, 1], { ...clamp, easing: EASE });
   const dotStart = 22;
   const dotEnd = Math.max(dotStart + 30, Math.min(len - 6, endOr("distance", "minutes", 0.9)));
-  const p = interpolate(frame, [dotStart, dotEnd], [0, 1], clamp);
+  const p = interpolate(frame, [dotStart, dotEnd], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
   const L = lineStart();
-  const dx = L.x1 + (L.x2 - L.x1) * p;
-  const dy = L.y1 + (L.y2 - L.y1) * p;
+  const d = onLine(p);
   const hit = frame >= dotEnd;
   const flash = interpolate(frame, [dotEnd, dotEnd + 10], [1, 0], clamp);
+  // camera follows the light dot a little (pan) while pushing in
+  const panX = interpolate(frame, [dotStart, dotEnd], [30, -30], { ...clamp, easing: EASE });
+  const panY = interpolate(frame, [dotStart, dotEnd], [20, -20], { ...clamp, easing: EASE });
   return (
     <AbsoluteFill>
-      <PushIn len={len} from={1} to={1.04}>
-        <AbsoluteFill style={{ scale: String(z), transformOrigin: `${DIAG.sun.cx}px ${DIAG.sun.cy}px` }}>
-          <DistanceDiagram drawAt={14}>
-            {frame >= dotStart && !hit ? (
-              <g>
-                <line x1={L.x1} y1={L.y1} x2={dx} y2={dy} stroke={C.cyan} strokeWidth={4} strokeOpacity={0.7} />
-                <circle cx={dx} cy={dy} r={12} fill="#E8FDFF" />
-                <circle cx={dx} cy={dy} r={26} fill={C.cyan} opacity={0.35} />
-              </g>
-            ) : null}
-            {hit ? <circle cx={DIAG.earth.x} cy={DIAG.earth.y} r={30 + (1 - flash) * 40} fill="none" stroke={C.cyan} strokeWidth={4} opacity={flash} /> : null}
-          </DistanceDiagram>
-        </AbsoluteFill>
-      </PushIn>
+      <AbsoluteFill style={{ translate: `${panX}px ${panY}px` }}>
+        <PushIn len={len} from={1} to={1.08} origin="50% 48%">
+          <AbsoluteFill style={{ scale: String(z), transformOrigin: `${DIAG.sun.cx}px ${DIAG.sun.cy}px` }}>
+            <DistanceDiagram drawAt={14}>
+              {frame >= dotStart && !hit ? (
+                <g>
+                  <line x1={L.x1} y1={L.y1} x2={d.x} y2={d.y} stroke={C.cyan} strokeWidth={5} strokeOpacity={0.7} />
+                  <circle cx={d.x} cy={d.y} r={14} fill="#E8FDFF" />
+                  <circle cx={d.x} cy={d.y} r={32} fill={C.cyan} opacity={0.35} />
+                </g>
+              ) : null}
+              {hit ? <circle cx={DIAG.earth.x} cy={DIAG.earth.y} r={44 + (1 - flash) * 50} fill="none" stroke={C.cyan} strokeWidth={5} opacity={flash} /> : null}
+            </DistanceDiagram>
+          </AbsoluteFill>
+        </PushIn>
+      </AbsoluteFill>
       <HudLabel text="LIGHT TRAVEL TIME" at={dotStart} x={TEXT_COL.center} y={350} anchor="center" size={28} color={C.gray} box={false} />
-      <div style={{ position: "absolute", left: TEXT_COL.left, width: TEXT_COL.width, top: 395, display: "flex", justifyContent: "center", opacity: frame >= dotStart ? 1 : 0 }}>
-        <Timer toSeconds={500} start={dotStart} end={dotEnd} size={120} color={hit ? C.cyan : C.white} />
+      <div style={{ position: "absolute", left: TEXT_COL.left, width: TEXT_COL.width, top: 390, display: "flex", justifyContent: "center", opacity: frame >= dotStart ? 1 : 0 }}>
+        <Timer toSeconds={500} start={dotStart} end={dotEnd} size={110} color={hit ? C.cyan : C.white} style={{ textShadow: "0 0 20px rgba(10,10,14,0.95)" }} />
       </div>
       <Sfx name="move-zoom-out" at={0} volume={0.5} />
       <Sfx name="time-clock-fast" at={dotStart} volume={0.3} />

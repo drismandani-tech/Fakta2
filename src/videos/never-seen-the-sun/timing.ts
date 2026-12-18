@@ -31,7 +31,6 @@ const ANCHORS: [string, string][] = [
   ["weirder", "and it gets"],
   ["sunset", "when a sunset"],
   ["vanish", "and if the"],
-  ["ages", "the moon you"],
   ["cutaway", "and that sunlight's"],
   ["walk", "it spent tens"],
   ["honest", "so be honest"],

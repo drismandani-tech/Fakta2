@@ -6,7 +6,7 @@ import { mergeSpoken, pageWords } from "../../components/captions";
 import { IS_PLACEHOLDER, SCENES, WORDS, scene } from "./timing";
 import { BLACK_FRAMES, S01Hook, S02NotOnce, S03Fast, S04Distance } from "./scenes/s01-04";
 import { S05Drive, S06Sunrise, S07Weirder, S08Sunset } from "./scenes/s05-08";
-import { S09Vanish, S10Ages, S11Cutaway, S12Walk, S13Honest, S14Outro } from "./scenes/s09-14";
+import { S09Vanish, S11Cutaway, S12Walk, S13Honest, S14Outro } from "./scenes/s09-14";
 
 export const VO_FILE = "vo/never-seen-the-sun-v2.mp3";
 
@@ -20,7 +20,6 @@ const SCENE_COMPONENTS: Record<string, React.FC<{ len: number }>> = {
   weirder: S07Weirder,
   sunset: S08Sunset,
   vanish: S09Vanish,
-  ages: S10Ages,
   cutaway: S11Cutaway,
   walk: S12Walk,
   honest: S13Honest,
@@ -50,9 +49,8 @@ const KEYWORDS = [
 const PAGES = pageWords(mergeSpoken(WORDS, SPOKEN), KEYWORDS);
 
 const hook = scene("hook");
-const sunset = scene("sunset");
-/** Caption sits at 66 % of the height, except over the sunset diagram (horizon at 60 %) where it moves up to the title band. */
-const captionY = (frame: number) => (frame >= sunset.from && frame < sunset.from + sunset.dur ? 470 : 1267);
+/** Caption always sits at 66 % of the height (style guide section 3: y 62–70 % in every scene). */
+const captionY = () => 1267;
 /** The hook's kinetic title already spells the first line. */
 const captionHidden = (frame: number) => frame < hook.from + hook.dur;
 
