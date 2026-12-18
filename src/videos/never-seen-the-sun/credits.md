@@ -13,7 +13,7 @@ All other visuals (Sun, diagrams, counters, HUD, orbit, cutaway, random walk, cl
 |---|---|---|
 | Voiceover | ElevenLabs, voice "Sully" (made by Deri) | ElevenLabs paid plan, commercial use |
 | SFX (boom, glitch, tick, whooshes, riser, pops, shimmer, clock, count-ups) | `audio/sfx-kit/` (wyzowl/sfx-kit) | CC0 |
-| Background music | YouTube Audio Library track chosen at mix time (see UPLOAD.txt) | YouTube Audio Library license |
+| Background music | "Future" by Anno Domini Beats, YouTube Audio Library (mixed at -24 dB, ducked under the voice) | YouTube Audio Library license (check attribution line in Studio) |
 
 ## Fonts
 Archivo Black, Inter, JetBrains Mono — Google Fonts, SIL Open Font License.

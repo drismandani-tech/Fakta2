@@ -1,0 +1,33 @@
+PAKET UPLOAD — You Have Never Seen the Sun (v2)
+================================================
+File video : never-seen-the-sun-v2.mp4 (1080x1920, 30 fps, H.264, AAC 192 kbps, 73,3 detik, -14 LUFS)
+Subtitle   : captions.en.srt (unggah di YouTube Studio > Subtitles > English)
+Thumbnail  : thumbnail.png (Shorts biasanya memakai frame video; ini cadangan)
+
+---- SALIN KE YOUTUBE (bahasa Inggris) ----
+
+TITLE:
+You Have Never Actually Seen the Sun
+
+DESCRIPTION:
+Sunlight moves at about 670 million mph (1.08 billion km/h), but the Sun is 93 million miles (150 million km) away, so every sunrise you've ever watched was already about 8 minutes old. At sunset, the air bends light so much that the Sun you see touching the horizon is already below it. And the energy in that light spent tens of thousands of years working its way out of the Sun's core.
+
+So be honest: have you ever seen the Sun, or just its past? Team SEEN or Team PAST?
+
+Sources: NASA Space Place (light-year), NASA APOD (Driving to the Sun; The Persistence of Sunlight), NASA/Marshall Solar Physics (solar interior), LIGO (GW170817).
+Music: "Future" by Anno Domini Beats (YouTube Audio Library)
+Footage: Pixabay
+
+#space #science #sun #physics #shorts
+
+TAGS:
+sun, sunlight, speed of light, space facts, physics, astronomy, sunrise, sunset, refraction, gravity, light year, science shorts
+
+PINNED COMMENT:
+Team SEEN ☀️ or Team PAST ⏳? If the light is 8 minutes old, did you ever really see the Sun? Defend your side.
+
+---- CATATAN UNTUK DERI ----
+[ ] Cek baris lisensi lagu "Future" (Anno Domini Beats) di YouTube Studio > Audio Library. Kalau wajib atribusi, baris "Music:" di deskripsi sudah ada.
+[ ] ElevenLabs: pastikan paket berbayar untuk channel yang dimonetisasi.
+[ ] "Altered or synthetic content": tidak perlu dicentang (animasi jelas ilustrasi, footage asli dari Pixabay, suara AI tidak meniru orang nyata).
+[ ] Footage Pixabay #209004 dan #185863 memakai Pixabay Content License (tanpa atribusi wajib).
