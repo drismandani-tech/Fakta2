@@ -40,6 +40,8 @@ Nama channel adalah OutlierGrid, jadi grid dijadikan ciri khas yang tidak dimili
 - Ambil timestamp per kata dari audio voiceover (pakai `@remotion/install-whisper-cpp` + `@remotion/captions`, atau timestamp dari ElevenLabs kalau tersedia). Jangan menebak timing.
 - Tampilkan 2–4 kata per potongan, rata tengah, dengan stroke/shadow tipis supaya terbaca di atas visual apa pun.
 - Kata yang sedang diucapkan: putih penuh dengan sedikit scale pop (1.0 → 1.08, spring). Kata kunci (angka, kata emosional): oranye atau cyan.
+- Jarak antar kata harus tetap terlihat saat kata aktif membesar: pakai gap tetap di container flex (sekitar 0.3em) plus margin sekitar 0.07em per kata, dan scale dengan `transform-origin: center`. Jangan mengandalkan spasi biasa, karena kata yang di-scale akan menempel ke kata di sebelahnya.
+- Kalau video loop, caption terakhir dipudarkan dalam 0,3 detik terakhir supaya frame terakhir identik dengan frame pertama.
 - JANGAN tampilkan kata berikutnya dalam keadaan pudar (gaya lama). Satu potongan muncul, lalu diganti potongan berikutnya.
 - Caption SELALU di y = 62–70% tinggi layar, di semua adegan, tanpa pengecualian. Kalau sebuah diagram bertabrakan dengan caption, yang digeser adalah diagramnya (ke atas), bukan caption-nya.
 

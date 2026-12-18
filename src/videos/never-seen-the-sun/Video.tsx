@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Sequence, getStaticFiles, interpolate, staticFile,
 import { C, FONT, GridBackground, SafeZoneOverlay, Watermark, clamp } from "../../brand";
 import { CaptionTrack } from "../../components/CaptionTrack";
 import { mergeSpoken, pageWords } from "../../components/captions";
-import { IS_PLACEHOLDER, SCENES, WORDS, scene } from "./timing";
+import { IS_PLACEHOLDER, SCENES, TOTAL_FRAMES, WORDS, scene } from "./timing";
 import { BLACK_FRAMES, S01Hook, S02NotOnce, S03Fast, S04Distance } from "./scenes/s01-04";
 import { S05Drive, S06Sunrise, S07Weirder, S08Sunset } from "./scenes/s05-08";
 import { S09Vanish, S11Cutaway, S12Walk, S13Honest, S14Outro } from "./scenes/s09-14";
@@ -73,7 +73,8 @@ export const NeverSeenSunV2: React.FC<{ safeZone?: boolean }> = ({ safeZone = fa
           </Sequence>
         );
       })}
-      <CaptionTrack pages={PAGES} yAt={captionY} hidden={captionHidden} />
+      {/* last caption fades over the final 0.3 s so the last frame equals frame 0 (empty grid) for the loop */}
+      <CaptionTrack pages={PAGES} yAt={captionY} hidden={captionHidden} fadeOut={{ from: TOTAL_FRAMES - 10, to: TOTAL_FRAMES - 1 }} />
       <Watermark />
       {hasVO ? <Audio src={staticFile(VO_FILE)} /> : null}
       {IS_PLACEHOLDER ? (
