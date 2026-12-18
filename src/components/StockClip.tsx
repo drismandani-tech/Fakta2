@@ -15,6 +15,7 @@ export const StockClip: React.FC<{ src: string; trimSeconds?: number; tint?: "wa
   zoom = [1.0, 1.06],
   len,
   exists = true,
+  origin = "50% 50%",
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -32,6 +33,7 @@ export const StockClip: React.FC<{ src: string; trimSeconds?: number; tint?: "wa
             objectFit: "cover",
             filter: "contrast(1.18) saturate(0.8) brightness(0.95)",
             scale: String(interpolate(frame, [0, len], zoom, clamp)),
+            transformOrigin: origin,
           }}
         />
       ) : (

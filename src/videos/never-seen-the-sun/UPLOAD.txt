@@ -30,4 +30,4 @@ Team SEEN ☀️ or Team PAST ⏳? If the light is 8 minutes old, did you ever r
 [ ] Cek baris lisensi lagu "Future" (Anno Domini Beats) di YouTube Studio > Audio Library. Kalau wajib atribusi, baris "Music:" di deskripsi sudah ada.
 [ ] ElevenLabs: pastikan paket berbayar untuk channel yang dimonetisasi.
 [ ] "Altered or synthetic content": tidak perlu dicentang (animasi jelas ilustrasi, footage asli dari Pixabay, suara AI tidak meniru orang nyata).
-[ ] Footage Pixabay #209004 dan #185863 memakai Pixabay Content License (tanpa atribusi wajib).
+[ ] Footage Pixabay #209004 dan #148050 memakai Pixabay Content License (tanpa atribusi wajib).

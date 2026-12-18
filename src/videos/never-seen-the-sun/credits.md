@@ -4,7 +4,7 @@
 | Scene | Source | ID | License | Link |
 |---|---|---|---|---|
 | 6 sunrise | Pixabay | 209004 | Pixabay Content License (no attribution required) | https://pixabay.com/videos/id-209004/ |
-| 14 silhouette walking into the sun | Pixabay | 185863 | Pixabay Content License (no attribution required) | https://pixabay.com/videos/id-185863/ |
+| 14 man walking toward the sunrise | Pixabay | 148050 | Pixabay Content License (no attribution required) | https://pixabay.com/videos/id-148050/ |
 
 All other visuals (Sun, diagrams, counters, HUD, orbit, cutaway, random walk, clock) are original motion graphics made in Remotion.
 

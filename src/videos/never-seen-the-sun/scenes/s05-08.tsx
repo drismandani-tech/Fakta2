@@ -45,7 +45,7 @@ export const S05Drive: React.FC<{ len: number }> = ({ len }) => {
           {frame >= snackAt ? <SnackBag x={cx + 20} y={cy - 150} scale={1.15 * snack} rot={wob} /> : null}
         </DistanceDiagram>
       </AbsoluteFill>
-      <HudLabel text="70 MPH (113 KM/H)" at={8} x={DIAG.earth.x - 30} y={DIAG.earth.y - 190} anchor="right" size={36} />
+      <HudLabel text="CAR · 70 MPH (113 KM/H)" at={8} x={TEXT_COL.center} y={292} anchor="center" size={34} />
       <div style={{ position: "absolute", left: TEXT_COL.left, width: TEXT_COL.width, top: 340, display: "flex", flexDirection: "column", alignItems: "center" }}>
         <NumberCounter to={152} start={4} end={countEnd} size={130} unit="YEARS" color={C.orange} unitColor={C.white} style={{ textShadow: "0 0 24px rgba(10,10,14,0.95)" }} />
       </div>
