@@ -1,6 +1,6 @@
-PAKET UPLOAD — You Have Never Seen the Sun (v2, revisi 1)
+PAKET UPLOAD — You Have Never Seen the Sun (v2, final)
 ================================================
-File video : never-seen-the-sun-v2-revisi1-HQ.mp4 (1080x1920, 30 fps, H.264, AAC 192 kbps, 57,0 detik, -14 LUFS)
+File video : never-seen-the-sun-v2-final-HQ.mp4 (1080x1920, 30 fps, H.264, AAC 192 kbps, 57,0 detik, -14 LUFS)
 Subtitle   : captions.en.srt (unggah di YouTube Studio > Subtitles > English)
 Thumbnail  : thumbnail.png (Shorts biasanya memakai frame video; ini cadangan)
 
